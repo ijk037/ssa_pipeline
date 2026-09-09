@@ -1,0 +1,17 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Exclude large dataset archives & ephemeris kernels exceeding GitHub 100MB limit
+datasets/*.zip
+datasets/*.bsp
+
+# Exclude presentation index.html as requested
+index.html
+
+# IDE / OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

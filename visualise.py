@@ -1,269 +1,245 @@
-"""
-visualise.py
-Plays a simulated satellite video in real time with the full pipeline
-(optical flow → CNN detection → UKF tracking) drawn on top.
-
-Controls:
-    SPACE  — pause / resume
-    Q      — quit
-    S      — save current frame as PNG
-
-Run:
-    python visualise.py
-"""
-
-import cv2
+import os
+import zipfile
 import numpy as np
+import cv2
 import torch
 
-from simulator import generate_video
-from preprocess import preprocess
-from optical_flow import optical_flow
-from cnn_model import SimpleCNN, get_centroid
-from ukf import SatelliteTracker
+from cnn_model import SimpleCNN, detect_candidates
+from astrometry import AstrometricSolver
+from ukf import hx, SatelliteTracker
 
-# ── Config ────────────────────────────────────────────────────────────────────
-
-MODEL_PATH        = "satellite_cnn.pth"
-IMG_SIZE          = 256
-NUM_FRAMES        = 80
-START_POS         = (60, 60)
-VELOCITY          = (2, 1)
-NUM_STARS         = 50
-DETECTION_THRESH  = 0.5
-CENTROID_THRESH   = 0.3
-FRAME_DELAY_MS    = 120        # ms between frames (lower = faster)
-SCALE             = 3          # upscale factor so the window isn't tiny
-
-# Colours (BGR for OpenCV)
-COL_TRUE      = (200, 180,  50)   # gold    — true satellite position
-COL_CENTROID  = ( 50, 220, 100)   # green   — raw CNN centroid
-COL_UKF       = ( 50, 120, 255)   # orange  — UKF estimate
-COL_DETECT    = ( 50, 220, 100)   # green   — detection box
-COL_NO_DETECT = ( 60,  60, 200)   # red     — no detection
-COL_TEXT      = (230, 230, 230)   # white-ish text
-COL_TRAIL     = (180,  80, 200)   # purple  — UKF trail
-
-# ── Load model ────────────────────────────────────────────────────────────────
-
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model  = SimpleCNN().to(device)
-model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
-model.eval()
-print(f"Model loaded from {MODEL_PATH}  |  device: {device}")
-
-# ── Generate video ────────────────────────────────────────────────────────────
-
-print(f"Generating {NUM_FRAMES} frames...")
-frames = generate_video(
-    num_frames=NUM_FRAMES,
-    size=IMG_SIZE,
-    num_stars=NUM_STARS,
-    start_pos=START_POS,
-    velocity=VELOCITY
-)
-print("Done. Starting visualisation...\n")
-print("Controls:  SPACE = pause/resume   Q = quit   S = save frame")
-
-# ── Pipeline helpers ──────────────────────────────────────────────────────────
-
-def run_frame(frame_a, frame_b):
-    """Full pipeline on one frame pair. Returns (confidence, centroid, state)."""
-    p1  = preprocess(frame_a)
-    p2  = preprocess(frame_b)
-    mag = optical_flow(p1, p2)
-    mx  = mag.max()
-    if mx > 0:
-        mag = mag / mx
-
-    t    = torch.tensor(mag).unsqueeze(0).unsqueeze(0).to(device)
-    with torch.no_grad():
-        prob = torch.softmax(model(t), dim=1)[0][1].item()
-
-    detected = prob >= DETECTION_THRESH
-    centroid = get_centroid(mag, threshold=CENTROID_THRESH) if detected else None
-    return prob, centroid, mag
+BASE_DIR   = os.path.dirname(os.path.abspath(__file__))
+ZIP_PATH   = os.path.join(BASE_DIR, "datasets", "archive.zip")
+MODEL_PATH = os.path.join(BASE_DIR, "satellite_cnn.pth")
+IMG_SIZE   = 512
+PATCH_SIZE = 64
 
 
-def draw_panel(raw_frame, mag, frame_idx, prob, centroid,
-               ukf_state, true_pos, trail):
+def draw_sci_fi_reticle(img, cx, cy, size=15, color=(0, 0, 255), thickness=1):
     """
-    Build the display image:
-        Left  — raw telescope frame with overlays
-        Right — optical flow magnitude map
+    Draws a premium targeting reticle at native canvas resolution
+    so it remains crisp and unscaled.
     """
-    S = SCALE
-
-    # ── Left: raw frame upscaled to colour ───────────────────────────────────
-    left = cv2.cvtColor(raw_frame, cv2.COLOR_GRAY2BGR)
-    left = cv2.resize(left, (IMG_SIZE * S, IMG_SIZE * S),
-                      interpolation=cv2.INTER_NEAREST)
-
-    # Slightly brighten so stars are visible
-    left = cv2.convertScaleAbs(left, alpha=2.5, beta=10)
-
-    # True satellite position (small gold cross)
-    tx, ty = true_pos
-    cx, cy = int(tx * S), int(ty * S)
-    cv2.drawMarker(left, (cx, cy), COL_TRUE,
-                   markerType=cv2.MARKER_CROSS,
-                   markerSize=14, thickness=1)
-
-    # UKF trail (fading dots)
-    for k, (hx, hy) in enumerate(trail[-30:]):
-        alpha  = int(80 * (k + 1) / min(len(trail), 30))
-        radius = max(1, k // 6)
-        cv2.circle(left, (int(hx * S), int(hy * S)),
-                   radius, COL_TRAIL, -1)
-
-    # CNN centroid (green circle)
-    if centroid is not None:
-        row, col = centroid
-        cv2.circle(left, (int(col * S), int(row * S)),
-                   6, COL_CENTROID, 2)
-
-    # UKF estimated position (larger orange circle)
-    if ukf_state is not None:
-        ux, uy = ukf_state[0], ukf_state[1]
-        cv2.circle(left, (int(ux * S), int(uy * S)),
-                   10, COL_UKF, 2)
-
-    # Detection status box (top-left)
-    detected  = prob >= DETECTION_THRESH
-    box_col   = COL_DETECT if detected else COL_NO_DETECT
-    status    = "SATELLITE DETECTED" if detected else "NO DETECTION"
-    cv2.rectangle(left, (8, 8), (310, 36), (20, 20, 20), -1)
-    cv2.rectangle(left, (8, 8), (310, 36), box_col, 1)
-    cv2.putText(left, status, (14, 28),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.55, box_col, 1, cv2.LINE_AA)
-
-    # Confidence bar
-    bar_w = int(290 * prob)
-    cv2.rectangle(left, (8, 40),  (298, 52), (40, 40, 40), -1)
-    cv2.rectangle(left, (8, 40),  (8 + bar_w, 52), box_col, -1)
-    cv2.putText(left, f"CNN conf: {prob:.2f}", (8, 66),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.42, COL_TEXT, 1, cv2.LINE_AA)
-
-    # UKF state readout (bottom-left)
-    if ukf_state is not None:
-        lines = [
-            f"UKF  px:{ukf_state[0]:.1f}  py:{ukf_state[1]:.1f}",
-            f"     vx:{ukf_state[2]:.2f}  vy:{ukf_state[3]:.2f} px/fr",
-        ]
-        for j, line in enumerate(lines):
-            cv2.putText(left, line,
-                        (8, IMG_SIZE * S - 28 + j * 18),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.40,
-                        COL_UKF, 1, cv2.LINE_AA)
-
-    # Frame counter (top-right)
-    cv2.putText(left, f"Frame {frame_idx:>3}",
-                (IMG_SIZE * S - 90, 24),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.45, COL_TEXT, 1, cv2.LINE_AA)
-
-    # ── Right: magnitude map ─────────────────────────────────────────────────
-    mag_u8    = (mag * 255).astype(np.uint8)
-    mag_color = cv2.applyColorMap(mag_u8, cv2.COLORMAP_INFERNO)
-    mag_color = cv2.resize(mag_color, (IMG_SIZE * S, IMG_SIZE * S),
-                           interpolation=cv2.INTER_NEAREST)
-
-    cv2.putText(mag_color, "Optical flow magnitude",
-                (8, 24), cv2.FONT_HERSHEY_SIMPLEX,
-                0.50, (220, 220, 220), 1, cv2.LINE_AA)
-
-    if centroid is not None:
-        row, col = centroid
-        cv2.circle(mag_color, (int(col * S), int(row * S)),
-                   8, COL_CENTROID, 2)
-
-    # ── Legend (bottom strip) ────────────────────────────────────────────────
-    legend_h = 30
-    panel_w  = IMG_SIZE * S * 2
-    legend   = np.zeros((legend_h, panel_w, 3), dtype=np.uint8)
-    items = [
-        (COL_TRUE,     "+ True position"),
-        (COL_CENTROID, "o CNN centroid"),
-        (COL_UKF,      "o UKF estimate"),
-        (COL_TRAIL,    ". UKF trail"),
-    ]
-    for k, (col, label) in enumerate(items):
-        x = 12 + k * (panel_w // len(items))
-        cv2.putText(legend, label, (x, 20),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.40, col, 1, cv2.LINE_AA)
-
-    # ── Combine ──────────────────────────────────────────────────────────────
-    combined = np.hstack([left, mag_color])
-    combined = np.vstack([combined, legend])
-    return combined
+    cv2.circle(img, (cx, cy), 2, color, -1)
+    
+    # Top-Left Bracket
+    cv2.line(img, (cx - size, cy - size), (cx - size + 6, cy - size), color, thickness)
+    cv2.line(img, (cx - size, cy - size), (cx - size, cy - size + 6), color, thickness)
+    
+    # Top-Right Bracket
+    cv2.line(img, (cx + size, cy - size), (cx + size - 6, cy - size), color, thickness)
+    cv2.line(img, (cx + size, cy - size), (cx + size, cy - size + 6), color, thickness)
+    
+    # Bottom-Left Bracket
+    cv2.line(img, (cx - size, cy + size), (cx - size + 6, cy + size), color, thickness)
+    cv2.line(img, (cx - size, cy + size), (cx - size, cy + size - 6), color, thickness)
+    
+    # Bottom-Right Bracket
+    cv2.line(img, (cx + size, cy + size), (cx + size - 6, cy + size), color, thickness)
+    cv2.line(img, (cx + size, cy + size), (cx + size, cy + size - 6), color, thickness)
 
 
-# ── Main loop ─────────────────────────────────────────────────────────────────
+def run_visualizer():
+    print("================================================================")
+    print("IMPROVED REAL-WORLD SPACE DEBRIS TRACKING SIMULATOR (HUD)")
+    print("================================================================")
+    print("Controls: SPACE = Pause/Resume  |  S = Save Screenshot  |  Q = Quit")
+    print("================================================================")
 
-tracker  = SatelliteTracker(dt=1.0, process_noise_std=0.1,
-                             measurement_noise_std=2.0)
-trail    = []          # UKF position history for the trail
-paused   = False
-save_ctr = 0
+    if not os.path.exists(ZIP_PATH):
+        print(f"Error: {ZIP_PATH} not found.")
+        return
 
-cv2.namedWindow("Satellite Tracker", cv2.WINDOW_NORMAL)
-cv2.resizeWindow("Satellite Tracker", IMG_SIZE * SCALE * 2, IMG_SIZE * SCALE + 30)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = SimpleCNN().to(device)
+    try:
+        model.load_state_dict(torch.load(MODEL_PATH, map_location=device))
+        model.eval()
+        print("CNN Classifier loaded successfully.")
+    except Exception as e:
+        print(f"Failed to load model: {e}")
+        return
 
-for i in range(len(frames) - 1):
+    # Initialize resizable window
+    win_name = "Space Debris Real-Time Tracker"
+    cv2.namedWindow(win_name, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(win_name, 800, 800)
 
-    # True ground-truth position this frame
-    true_x = START_POS[0] + i * VELOCITY[0]
-    true_y = START_POS[1] + i * VELOCITY[1]
+    z = zipfile.ZipFile(ZIP_PATH)
+    
+    # Get total number of test files
+    test_files = [f for f in z.namelist() if f.startswith("debris-detection/test/") and f.endswith(".jpg")]
+    total_frames = len(test_files)
 
-    # Run pipeline
-    prob, centroid, mag = run_frame(frames[i], frames[i + 1])
-    state = tracker.update(centroid)
+    solver = AstrometricSolver(image_size=IMG_SIZE)
+    station_pos = np.array([6378.137, 0.0, 0.0])
+    tracker = SatelliteTracker(dt=1.0, station_pos=station_pos)
 
-    if state is not None:
-        trail.append((state[0], state[1]))
+    # Trail history (in original 512x512 pixel space)
+    trail = []
+    
+    paused = False
+    i = 0
 
-    # Build display
-    display = draw_panel(
-        raw_frame=frames[i],
-        mag=mag,
-        frame_idx=i,
-        prob=prob,
-        centroid=centroid,
-        ukf_state=state,
-        true_pos=(true_x, true_y),
-        trail=trail
-    )
+    while i < total_frames:
+        if not paused:
+            try:
+                # 1. Query current window size dynamically
+                try:
+                    rect = cv2.getWindowImageRect(win_name)
+                    win_w, win_h = rect[2], rect[3]
+                    if win_w <= 0 or win_h <= 0:
+                        win_w, win_h = IMG_SIZE, IMG_SIZE
+                except Exception:
+                    win_w, win_h = IMG_SIZE, IMG_SIZE
 
-    cv2.imshow("Satellite Tracker", display)
-
-    # Key handling
-    key = cv2.waitKey(0 if paused else FRAME_DELAY_MS) & 0xFF
-    if key == ord('q'):
-        print("Quit.")
-        break
-    elif key == ord(' '):
-        paused = not paused
-        print("Paused." if paused else "Resumed.")
-    elif key == ord('s'):
-        fname = f"frame_{save_ctr:03d}.png"
-        cv2.imwrite(fname, display)
-        print(f"Saved {fname}")
-        save_ctr += 1
-
-    # If paused, wait for next keypress
-    while paused:
-        key2 = cv2.waitKey(50) & 0xFF
-        if key2 == ord(' '):
-            paused = False
-            print("Resumed.")
-        elif key2 == ord('q'):
-            paused = False
-            i = len(frames)   # exit outer loop
+                # Load raw 512x512 frame
+                img_data = z.read(f"debris-detection/test/{i}.jpg")
+                img = cv2.imdecode(np.frombuffer(img_data, np.uint8), cv2.IMREAD_GRAYSCALE)
+                
+                # 2. Resize background image while maintaining 1:1 aspect ratio
+                scale = min(win_w / IMG_SIZE, win_h / IMG_SIZE)
+                new_w = int(IMG_SIZE * scale)
+                new_h = int(IMG_SIZE * scale)
+                img_scaled = cv2.resize(img, (new_w, new_h))
+                
+                # Center background image in window
+                dx = (win_w - new_w) // 2
+                dy = (win_h - new_h) // 2
+                
+                # Render background to canvas
+                canvas = np.zeros((win_h, win_w, 3), dtype=np.uint8)
+                canvas[dy:dy+new_h, dx:dx+new_w] = cv2.cvtColor(img_scaled, cv2.COLOR_GRAY2BGR)
+                
+                # Helper to map coordinates from 512x512 frame to current scaled canvas
+                def map_to_canvas(px, py):
+                    return int(px * scale + dx), int(py * scale + dy)
+                
+                # Step 1: Extract candidate spots in original frame
+                candidates = detect_candidates(img)
+                verified_centroids = []
+                
+                # Draw candidates (green circles) on scaled canvas
+                for cy, cx in candidates:
+                    ccx, ccy = map_to_canvas(cx, cy)
+                    cv2.circle(canvas, (ccx, ccy), 10, (0, 200, 0), 1, lineType=cv2.LINE_AA)
+                    
+                    # Step 2: CNN Verification
+                    if 32 <= cy < 480 and 32 <= cx < 480:
+                        patch = img[cy-32:cy+32, cx-32:cx+32]
+                        patch_norm = patch.astype(np.float32) / 255.0
+                        
+                        tensor = torch.tensor(patch_norm).unsqueeze(0).unsqueeze(0).to(device)
+                        with torch.no_grad():
+                            logits = model(tensor)
+                            prob = torch.softmax(logits, dim=1)[0][1].item()
+                        
+                        if prob >= 0.5:
+                            verified_centroids.append((cy, cx, prob))
+                
+                # Step 3: Solve Astrometry & Update UKF
+                radec_obs = None
+                if len(verified_centroids) > 0:
+                    best_debris = max(verified_centroids, key=lambda x: x[2])
+                    cy, cx, prob = best_debris
+                    
+                    ra, dec = solver.pixel_to_radec(cx, cy)
+                    radec_obs = np.array([ra, dec])
+                    
+                    # Draw crisp reticle on verified debris in canvas space
+                    ccx, ccy = map_to_canvas(cx, cy)
+                    draw_sci_fi_reticle(canvas, ccx, ccy, size=18, color=(0, 0, 255), thickness=2)
+                    cv2.putText(canvas, f"LOCK: {prob*100:.1f}%", (ccx + 22, ccy - 8), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 0, 255), 1, lineType=cv2.LINE_AA)
+                
+                state = tracker.update(radec_obs)
+                
+                # Step 4: Map UKF estimated 3D state back to 2D pixel space
+                if state is not None:
+                    est_ra_dec = hx(state, station_pos)
+                    est_ra = np.degrees(est_ra_dec[0])
+                    est_dec = np.degrees(est_ra_dec[1])
+                    est_x, est_y = solver.radec_to_pixel(est_ra, est_dec)
+                    
+                    if 0 <= est_x < IMG_SIZE and 0 <= est_y < IMG_SIZE:
+                        trail.append((int(est_x), int(est_y)))
+                        
+                    # Scale covariance radius for display
+                    pos_variance = np.trace(tracker.ukf.P[0:3, 0:3])
+                    std_dev = np.sqrt(pos_variance)
+                    covariance_radius = int(std_dev * 1.5 * scale)
+                    
+                    tx, ty = map_to_canvas(est_x, est_y)
+                    if covariance_radius > 5:
+                        cv2.circle(canvas, (tx, ty), covariance_radius, (255, 255, 0), 1, lineType=cv2.LINE_AA)
+                        cv2.putText(canvas, f"COV: {std_dev:.1f} km", (tx + 15, ty + 18), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 0.35, (255, 255, 0), 1, lineType=cv2.LINE_AA)
+                
+                # Draw estimated trajectory trail on canvas space
+                if len(trail) > 1:
+                    for t_idx in range(len(trail) - 1):
+                        pt1 = map_to_canvas(trail[t_idx][0], trail[t_idx][1])
+                        pt2 = map_to_canvas(trail[t_idx+1][0], trail[t_idx+1][1])
+                        cv2.line(canvas, pt1, pt2, (255, 255, 0), 2, lineType=cv2.LINE_AA)
+                
+                # Draw HUD Panel (Translucent Blue Panel) at FIXED size & resolution
+                panel_w, panel_h = 342, 147
+                hud_panel = np.zeros((panel_h, panel_w, 3), dtype=np.uint8)
+                cv2.rectangle(hud_panel, (0, 0), (panel_w, panel_h), (20, 10, 5), -1)
+                
+                # Render HUD text details at 1:1 crisp size
+                cv2.putText(hud_panel, "SPACE SITUATIONAL AWARENESS HUD", (10, 20), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 255, 255), 1, lineType=cv2.LINE_AA)
+                cv2.line(hud_panel, (10, 26), (330, 26), (0, 255, 255), 1)
+                
+                cv2.putText(hud_panel, f"FRAME : {i:>02}/{total_frames:>02}", (12, 42), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.4, (255, 255, 255), 1, lineType=cv2.LINE_AA)
+                cv2.putText(hud_panel, f"RSO CANDIDATES : {len(candidates):>2}", (12, 59), 
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 0), 1, lineType=cv2.LINE_AA)
+                
+                if state is not None:
+                    px, py, pz, vx, vy, vz = state
+                    speed = np.linalg.norm([vx, vy, vz])
+                    cv2.putText(hud_panel, f"ECI POS : [{px:+.1f}, {py:+.1f}, {pz:+.1f}] km", (12, 78), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.38, (255, 255, 255), 1, lineType=cv2.LINE_AA)
+                    cv2.putText(hud_panel, f"ECI VEL : [{vx:+.3f}, {vy:+.3f}, {vz:+.3f}] km/s", (12, 95), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.38, (255, 255, 255), 1, lineType=cv2.LINE_AA)
+                    cv2.putText(hud_panel, f"ORBIT VELOCITY: {speed:.3f} km/s", (12, 111), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.38, (255, 255, 255), 1, lineType=cv2.LINE_AA)
+                    cv2.putText(hud_panel, "TRACK STATUS: LOCK / CONVERGING", (12, 134), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 255, 0), 1, lineType=cv2.LINE_AA)
+                else:
+                    cv2.putText(hud_panel, "TRACK STATUS: SCANNING", (12, 134), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 0, 255), 1, lineType=cv2.LINE_AA)
+                
+                # Blend the HUD panel onto the top-left of the scaled canvas
+                # (10 pixels offset from borders)
+                roi = canvas[10:10+panel_h, 10:10+panel_w]
+                cv2.addWeighted(hud_panel, 0.85, roi, 0.15, 0, roi)
+                
+                # Show final composite image
+                cv2.imshow(win_name, canvas)
+                i += 1
+                
+            except Exception as e:
+                print(f"Error drawing frame {i}: {e}")
+                i += 1
+        
+        # Capture input
+        key = cv2.waitKey(200) & 0xFF
+        if key == ord('q'):
             break
-        elif key2 == ord('s'):
-            fname = f"frame_{save_ctr:03d}.png"
-            cv2.imwrite(fname, display)
-            print(f"Saved {fname}")
-            save_ctr += 1
+        elif key == ord(' '):
+            paused = not paused
+            print("Playback paused..." if paused else "Playback resumed...")
+        elif key == ord('s'):
+            filename = f"screenshot_frame_{i}.png"
+            cv2.imwrite(filename, canvas)
+            print(f"Screenshot saved to {filename}")
 
-cv2.destroyAllWindows()
-print("Visualisation complete.")
+    cv2.destroyAllWindows()
+    print("Visualizer closed.")
+
+
+if __name__ == "__main__":
+    run_visualizer()

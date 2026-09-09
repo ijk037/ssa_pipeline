@@ -1,0 +1,912 @@
+@article{elsedimy2024new,
+  title={New cardiovascular disease prediction approach using support vector machine and quantum-behaved particle swarm optimization},
+  author={Elsedimy, EI and AboHashish, Sara MM and Algarni, Fahad},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={8},
+  pages={23901--23928},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{gamboa2024heart,
+  title={Heart attack prediction using machine learning: a comprehensive systematic review and bibliometric analysis},
+  author={Gamboa-Cruzado, JAVIER and Cris{\'o}stomo-Castro, RENZO and Vila-Buleje, JHONATAN and L{\'o}pez-Goycochea, JEFFERSON and Valenzuela, JORGE NOLASCO},
+  journal={Journal of Theoretical and Applied Information Technology},
+  volume={102},
+  number={5},
+  year={2024}
+}
+
+@article{zhou2024comprehensive,
+  title={A comprehensive review of deep learning-based models for heart disease prediction},
+  author={Zhou, Chunjie and Dai, Pengfei and Hou, Aihua and Zhang, Zhenxing and Liu, Li and Li, Ali and Wang, Fusheng},
+  journal={Artificial Intelligence Review},
+  volume={57},
+  number={10},
+  pages={263},
+  year={2024},
+  publisher={Springer Netherlands Dordrecht}
+}
+
+@article{el2024predicting,
+  title={Predicting heart diseases using machine learning and different data classification techniques},
+  author={El-Sofany, Hosam F},
+  journal={IEEE Access},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{khan2024heart,
+  title={Heart disease prediction using novel ensemble and blending based cardiovascular disease detection networks: EnsCVDD-Net and BlCVDD-Net},
+  author={Khan, Hira and Javaid, Nadeem and Bashir, Tariq and Akbar, Mariam and Alrajeh, Nabil and Aslam, Sheraz},
+  journal={IEEE Access},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{ahmed2024heart,
+  title={Heart disease prediction using hybrid machine learning: A brief review},
+  author={Ahmed, Mohammed and Husien, Idress},
+  journal={Journal of Robotics and Control (JRC)},
+  volume={5},
+  number={3},
+  pages={884--892},
+  year={2024}
+}
+
+@article{rao2024review,
+  title={A Review: Machine Learning and Data Mining Approaches for Cardiovascular Disease Diagnosis and Prediction},
+  author={Rao, Gorapalli Srinivasa and Muneeswari, G},
+  journal={EAI endorsed transactions on pervasive health and technology},
+  volume={10},
+  year={2024}
+}
+
+@article{hammoud2024coronary,
+  title={Coronary heart disease prediction: a comparative study of machine learning algorithms},
+  author={Hammoud, Ahmad and Karaki, Ayman and Tafreshi, Reza and Abdulla, Shameel and Wahid, Md},
+  journal={Journal of Advances in Information Technology},
+  volume={15},
+  number={1},
+  pages={27--32},
+  year={2024}
+}
+
+@article{mishra2024iot,
+  title={IoT-enabled ECG-based heart disease prediction using three-layer deep learning and meta-heuristic approach},
+  author={Mishra, Jyoti and Tiwari, Mahendra},
+  journal={Signal, Image and Video Processing},
+  volume={18},
+  number={1},
+  pages={361--367},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{naeem2024heart,
+  title={Heart disease detection using feature extraction and artificial neural networks: A sensor-based approach},
+  author={Naeem, Awad Bin and Senapati, Biswaranjan and Bhuva, Dipen and Zaidi, Abdelhamid and Bhuva, Abhishek and Sudman, Md Sakiul Islam and Ahmed, Ayman EM},
+  journal={IEEE Access},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{sindhu2024heart,
+  title={HEART DISEASE PREDICTION USING CARDIO CAPSULE NEURAL NETORK},
+  author={Sindhu, M and Prabavathi, GT},
+  journal={Machine Intelligence Research},
+  volume={18},
+  number={2},
+  pages={43--64},
+  year={2024}
+}
+
+@article{al2024comprehensive,
+  title={Comprehensive evaluation and performance analysis of machine learning in heart disease prediction},
+  author={Al-Alshaikh, Halah A and P, Prabu and Poonia, Ramesh Chandra and Saudagar, Abdul Khader Jilani and Yadav, Manoj and AlSagri, Hatoon S and AlSanad, Abeer A},
+  journal={Scientific Reports},
+  volume={14},
+  number={1},
+  pages={7819},
+  year={2024},
+  publisher={Nature Publishing Group UK London}
+}
+
+@article{paul2024exploring,
+  title={Exploring predictive methods for Cardiovascular Disease: a survey of methods and applications},
+  author={Paul, Valeru Vision and Masood, Jafar Ali Ibrahim Syed},
+  journal={IEEE Access},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{rani2024extensive,
+  title={An extensive review of machine learning and deep learning techniques on heart disease classification and prediction},
+  author={Rani, Pooja and Kumar, Rajneesh and Jain, Anurag and Lamba, Rohit and Sachdeva, Ravi Kumar and Kumar, Karan and Kumar, Manoj},
+  journal={Archives of Computational Methods in Engineering},
+  volume={31},
+  number={6},
+  pages={3331--3349},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{karna2024comprehensive,
+  title={A Comprehensive Review on Heart Disease Risk Prediction using Machine Learning and Deep Learning Algorithms},
+  author={Karna, Vishnu Vardhana Reddy and Karna, Viswavardhan Reddy and Janamala, Varaprasad and Devana, VN Koteswara Rao and Ch, V Ravi Sankar and Tummala, Aravinda Babu},
+  journal={Archives of Computational Methods in Engineering},
+  pages={1--33},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{bhavekar2024heart,
+  title={Heart disease prediction using machine learning, deep Learning and optimization techniques-A semantic review},
+  author={Bhavekar, Girish Shrikrushnarao and Das Goswami, Agam and Vasantrao, Chafle Pratiksha and Gaikwad, Amit K and Zade, Amol V and Vyawahare, Harsha},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={39},
+  pages={86895--86922},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{islam2024precision,
+  title={Precision healthcare: A deep dive into machine learning algorithms and feature selection strategies for accurate heart disease prediction},
+  author={Islam, Md Ariful and Majumder, Md Ziaul Hasan and Miah, Md Sohel and Jannaty, Sumaia},
+  journal={Computers in Biology and Medicine},
+  volume={176},
+  pages={108432},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{mondal2024efficient,
+  title={An efficient computational risk prediction model of heart diseases based on dual-stage stacked machine learning approaches},
+  author={Mondal, Subhash and Maity, Ranjan and Omo, Yachang and Ghosh, Soumadip and Nag, Amitava},
+  journal={IEEE Access},
+  volume={12},
+  pages={7255--7270},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{janarthanan2024enhancing,
+  title={Enhancing healthcare in the digital era: A secure e-health system for heart disease prediction and cloud security},
+  author={Janarthanan, Vijayaraj and Annamalai, Tamizhselvi and Arumugam, Mahendran and others},
+  journal={Expert Systems with Applications},
+  volume={255},
+  pages={124479},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{ramesh2024novel,
+  title={A novel early detection and prevention of coronary heart disease framework using hybrid deep learning model and neural fuzzy inference system},
+  author={Ramesh, B and Lakshmanna, Kuruva},
+  journal={IEEE Access},
+  volume={12},
+  pages={26683--26695},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{muthulakshmi2024big,
+  title={Big Data Analytics for Heart Disease Prediction using Regularized Principal and Quadratic Entropy Boosting},
+  author={Muthulakshmi, P and Parveen, M},
+  journal={Indian Journal of Science and Technology},
+  volume={17},
+  number={6},
+  pages={533--547},
+  year={2024}
+}
+
+@article{baseer2024healthcare,
+  title={Healthcare diagnostics with an adaptive deep learning model integrated with the Internet of medical Things (IoMT) for predicting heart disease},
+  author={Baseer, KK and Sivakumar, K and Veeraiah, Duggineni and Chhabra, Gunjan and Lakineni, Prasanna Kumar and Pasha, M Jahir and Gandikota, Ramu and Harikrishnan, Gopakumar},
+  journal={Biomedical Signal Processing and Control},
+  volume={92},
+  pages={105988},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{asgarov2024comprehensive,
+  title={A comprehensive analysis of machine learning techniques for heart disease prediction},
+  author={Asgarov, Elchin},
+  journal={Open Access Library Journal},
+  volume={11},
+  number={4},
+  pages={1--17},
+  year={2024},
+  publisher={Scientific Research Publishing}
+}
+
+@article{hoque2024heart,
+  title={Heart disease prediction using SVM},
+  author={Hoque, Rahmanul and Billah, Masum and Debnath, Amit and Hossain, SS and Sharif, Numair Bin and others},
+  journal={International Journal of Science and Research Archive},
+  volume={11},
+  number={2},
+  pages={412--420},
+  year={2024},
+  publisher={International Journal of Science and Research Archive}
+}
+
+@article{isik2024heart,
+  title={Heart disease prediction with feature selection based on metaheuristic optimization algorithms and electronic filter model},
+  author={Isik, Ibrahim},
+  journal={Arabian Journal for Science and Engineering},
+  volume={49},
+  number={9},
+  pages={11953--11966},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{abbaszadeh2024heart,
+  title={Heart disease prediction using ECG-based lightweight system in IoT based on meta-heuristic approach},
+  author={Abbaszadeh, Amin and Bazargani, Mahdi},
+  journal={Heliyon},
+  volume={10},
+  number={23},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{suvanov2024systematic,
+  title={A systematic review on heart disease prediction using deep neural network for scalable datasets},
+  author={Suvanov, Sh and Sabharwal, M and Choudhary, V},
+  journal={Artificial Intelligence, Blockchain, Computing and Security Volume 2},
+  pages={115--132},
+  year={2024},
+  publisher={CRC Press}
+}
+
+@article{saheed2024modified,
+  title={Modified bi-directional long short-term memory and hyperparameter tuning of supervised machine learning models for cardiovascular heart disease prediction in mobile cloud environment},
+  author={Saheed, Yakub Kayode and Salau-Ibrahim, Taofeekat Tosin and Abdulsalam, Mustapha and Adeniji, Ismaeel Aderibigbe and Balogun, Bukola Fatimah},
+  journal={Biomedical Signal Processing and Control},
+  volume={94},
+  pages={106319},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{kumar2024autonomic,
+  title={Autonomic edge cloud assisted framework for heart disease prediction using RF-LRG algorithm},
+  author={Kumar, Mohit and Rai, Atul and Surbhit and Kumar, Neeraj},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={2},
+  pages={5929--5953},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{li2025resource,
+  title={Resource optimization in smart electronic health systems using IoT for heart disease prediction via feedforward neural networks},
+  author={Li, Huan and Xia Dou, Yin},
+  journal={Cluster Computing},
+  volume={28},
+  number={1},
+  pages={21},
+  year={2025},
+  publisher={Springer}
+}
+
+@article{maithani2024hybrid,
+  title={Hybrid model with improved score level fusion for heart disease classification},
+  author={Maithani, Ankit and Verma, Garima},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={18},
+  pages={54951--54987},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{alam2024optimal,
+  title={An optimal heart disease prediction using chaos game optimization-based recurrent neural model},
+  author={Alam, Afroj and Muqeem, Mohd},
+  journal={International Journal of Information Technology},
+  volume={16},
+  number={5},
+  pages={3359--3366},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{chaithra2024review,
+  title={A Review of Machine Learning Techniques Used in the Prediction of Heart Disease},
+  author={Chaithra, Chilkaragi Shankar and Siddesha, Shivarudraswamy and Aradhya, VN Manjunath and Niranjan, Shanmukharadhya Keragodu},
+  journal={Revue d'Intelligence Artificielle},
+  volume={38},
+  number={1},
+  pages={201},
+  year={2024},
+  publisher={International Information and Engineering Technology Association (IIETA)}
+}
+
+@article{ahmed2024hybrid,
+  title={Hybrid Machine Learning Approach for Accurate Heart Disease Prediction.},
+  author={Ahmed, Mohammed and Husien, Idress},
+  journal={International Journal of Intelligent Engineering \& Systems},
+  volume={17},
+  number={4},
+  year={2024}
+}
+
+@inproceedings{kumar2024comprehensive,
+  title={A Comprehensive Review of Machine Learning Models for Early Heart Disease Prediction},
+  author={Kumar, Amit and Jain, VK and Pal, Shelendra},
+  booktitle={2024 13th International Conference on System Modeling \& Advancement in Research Trends (SMART)},
+  pages={882--886},
+  year={2024},
+  organization={IEEE}
+}
+
+@article{sreenivasulu2025iot,
+  title={IoT-based heart disease risk prediction and categorization for healthcare using an optimized progressive residual attention-based holographic convolutional neural network},
+  author={Sreenivasulu, G and Anithaashri, TP},
+  journal={Signal, Image and Video Processing},
+  volume={19},
+  number={3},
+  pages={259},
+  year={2025},
+  publisher={Springer}
+}
+
+@article{gour2024ecg,
+  title={ECG based heart disease classification: advancement and review of techniques},
+  author={Gour, Akshita and Gupta, Muktesh and Wadhvani, Rajesh and Shukla, Sanyam},
+  journal={Procedia Computer Science},
+  volume={235},
+  pages={1634--1648},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{kumar2024deep,
+  title={Deep Learning and Transfer Learning in Cardiology: A Review of Cardiovascular Disease Prediction Models},
+  author={Kumar, G Sunil and Kumaresan, P},
+  journal={IEEE Access},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{venkata2024intelligence,
+  title={An intelligence method for heart disease prediction using integrated filter-evolutionary search based feature selection and optimized ensemble classifier},
+  author={Venkata MahaLakshmi, N and Rout, Ranjeet Kumar},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={13},
+  pages={39841--39865},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{liao2024optimization,
+  title={Optimization of resources in intelligent electronic health systems based on Internet of Things to predict heart diseases via artificial neural network},
+  author={Liao, Yuxuan and Tang, Zhong and Gao, Kun and Trik, Mohammad},
+  journal={Heliyon},
+  volume={10},
+  number={11},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{duraisamy2024heart,
+  title={Heart disease prediction using support vector machine},
+  author={Duraisamy, Balakrishnan and Sunku, Rakesh and Selvaraj, Krithik and Pilla, Vishnu Vardhan Reddy and Sanikala, Manoj},
+  journal={Multidisciplinary Science Journal},
+  volume={6},
+  year={2024}
+}
+
+@article{nandakumar2024heart,
+  title={Heart Disease Prediction Using Convolutional Neural Network with Elephant Herding Optimization.},
+  author={Nandakumar, P and Subhashini, R},
+  journal={Computer Systems Science \& Engineering},
+  volume={48},
+  number={1},
+  year={2024}
+}
+
+@inproceedings{shanthi2024heart,
+  title={Heart Disease Detection Using Classification and Prediction Models},
+  author={Shanthi, Pa and Padmapriea, S and Sachet, K and Livinesh, L and Tharun, Ak},
+  booktitle={2024 International Conference on Communication, Computing and Internet of Things (IC3IoT)},
+  pages={1--4},
+  year={2024},
+  organization={IEEE}
+}
+
+@inproceedings{sharma2024heart,
+  title={Heart Disease Prediction using Data mining Techniques},
+  author={Sharma, Shubang and Singh, Gurinder and Negi, Poonam},
+  booktitle={2024 IEEE 1st Karachi Section Humanitarian Technology Conference (KHI-HTC)},
+  pages={1--6},
+  year={2024},
+  organization={IEEE}
+}
+
+@article{saikumar2024machine,
+  title={A machine intelligence technique for predicting cardiovascular disease (CVD) using Radiology Dataset},
+  author={Saikumar, K and Rajesh, V},
+  journal={International Journal of System Assurance Engineering and Management},
+  volume={15},
+  number={1},
+  pages={135--151},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{shanmugaraj2024smart,
+  title={Smart heart disease prediction and amalgamation tracking system},
+  author={Shanmugaraj, Ashok Kumar and Nagaradjane, Arunkumar and Candassamy, Anandkumar and Dhamodharan, Karthikcharan},
+  journal={Engineering Review: Me{\dj}unarodni {\v{c}}asopis namijenjen publiciranju originalnih istra{\v{z}}ivanja s aspekta analize konstrukcija, materijala i novih tehnologija u podru{\v{c}}ju strojarstva, brodogradnje, temeljnih tehni{\v{c}}kih znanosti, elektrotehnike, ra{\v{c}}unarstva i gra{\dj}evinarstva},
+  volume={44},
+  number={1},
+  pages={14--24},
+  year={2024},
+  publisher={Sveu{\v{c}}ili{\v{s}}te u Rijeci, Tehni{\v{c}}ki fakultet}
+}
+
+@article{zhang2024predictive,
+  title={Predictive modeling for hospital readmissions for patients with heart disease: An updated review from 2012--2023},
+  author={Zhang, Wei and Cheng, Weihan and Fujiwara, Koichi and Evans, Richard and Zhu, Chengyan},
+  journal={IEEE Journal of Biomedical and Health Informatics},
+  volume={28},
+  number={4},
+  pages={2259--2269},
+  year={2024},
+  publisher={IEEE}
+}
+
+@article{chole2024enhancing,
+  title={Enhancing heart disease risk prediction with GdHO fused layered BiLSTM and HRV features: A dynamic approach},
+  author={Chole, Vikrant and Thawakar, Minal and Choudhari, Minal and Chahande, Sneha and Verma, Sachin and Pimpalkar, Amit},
+  journal={Biomedical Signal Processing and Control},
+  volume={95},
+  pages={106470},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@inproceedings{warsi2024hybrid,
+  title={A Hybrid Approach for Heart Disease Prediction using Genetic Algorithm and SVM},
+  author={Warsi, Syeda Urwa and Mohsin, Saba and Asif, Muhammad and Hassan, Arfa and Khan, Rabia and Alyas, Tahir},
+  booktitle={2024 5th International Conference on Advancements in Computational Sciences (ICACS)},
+  pages={1--6},
+  year={2024},
+  organization={IEEE}
+}
+
+@inproceedings{dayana2024comprehensive,
+  title={A Comprehensive Review of Heart Disease Prediction using Cloud-Driven Machine Learning},
+  author={Dayana, TR Nisha and others},
+  booktitle={2024 International Conference on Cognitive Robotics and Intelligent Systems (ICC-ROBINS)},
+  pages={160--167},
+  year={2024},
+  organization={IEEE}
+}
+
+@article{kanisha2025novel,
+  title={A novel approach on heart disease prediction using optimized hybrid deep learning approach},
+  author={Kanisha, B},
+  journal={Multimedia Tools and Applications},
+  pages={1--26},
+  year={2025},
+  publisher={Springer}
+}
+
+@article{haque2024multi,
+  title={Multi-class heart disease Detection, Classification, and Prediction using Machine Learning Models},
+  author={Haque, Mahfuzul and Miah, Abu Saleh Musa and Gupta, Debashish and Prince, Md Maruf Al Hossain and Alam, Tanzina and Sharmin, Nusrat and Ali, Mohammed Sowket and Shin, Jungpil},
+  journal={arXiv preprint arXiv:2412.04792},
+  year={2024}
+}
+
+@article{pitchal2024heart,
+  title={Heart disease prediction: Improved quantum convolutional neural network and enhanced features},
+  author={Pitchal, Padmakumari and Ponnusamy, Shanthi and Soundararajan, Vidivelli},
+  journal={Expert Systems with Applications},
+  volume={249},
+  pages={123534},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@article{dhanka2024hyoptxgboost,
+  title={HyOPTXGBoost and HyOPTRF: hybridized intelligent systems using optuna optimization framework for heart disease prediction with clinical interpretations},
+  author={Dhanka, Sanjay and Maini, Surita},
+  journal={Multimedia Tools and Applications},
+  volume={83},
+  number={29},
+  pages={72889--72937},
+  year={2024},
+  publisher={Springer}
+}
+
+@article{taj2024hybrid,
+  title={Hybrid prediction model with improved score level fusion for heart disease diagnosis},
+  author={Taj, Shaik Ghouhar and Kalaivani, K},
+  journal={Computational Biology and Chemistry},
+  volume={113},
+  pages={108278},
+  year={2024},
+  publisher={Elsevier}
+}
+
+@inproceedings{saha2024heart,
+  title={Heart disease prediction using machine learning algorithms: Performance analysis},
+  author={Saha, Subrata and Rahman, Md Motinur and Suki, Tahmid Tamrin and Alam, Md Mahbub and Alam, Md Shah and Haque, Mohammod Abu Sayid},
+  booktitle={2024 3rd International Conference on Advancement in Electrical and Electronic Engineering (ICAEEE)},
+  pages={1--6},
+  year={2024},
+  organization={IEEE}
+}
+
+@inproceedings{pal2024artificial,
+  title={Artificial intelligence driven intelligent computational model for heart disease prediction: Leveraging feature selection},
+  author={Pal, Purnima and Grover, Veena and Nandal, Manju and Gochhait, Saikat and Singh, Harsh Vikram},
+  booktitle={2024 ASU International Conference in Emerging Technologies for Sustainability and Intelligent Systems (ICETSIS)},
+  pages={1422--1428},
+  year={2024},
+  organization={IEEE}
+}
+
+@article{chichani2025efficient,
+  title={An efficient IoT enabled heart disease prediction model using Finch hunt optimization modified BiLSTM classifier},
+  author={Chichani, Yogesh Suresh and Kasar, Smita L},
+  journal={Biomedical Signal Processing and Control},
+  volume={100},
+  pages={107170},
+  year={2025},
+  publisher={Elsevier}
+}
+
+@article{bizimana2024automated,
+  title={Automated heart disease prediction using improved explainable learning-based technique},
+  author={Bizimana, Pierre Claver and Zhang, Zuping and Hounye, Alphonse Houssou and Asim, Muhammad and Hammad, Mohamed and El-Latif, Ahmed A Abd},
+  journal={Neural Computing and Applications},
+  volume={36},
+  number={26},
+  pages={16289--16318},
+  year={2024},
+  publisher={Springer}
+}
+
+
+
+
+@inproceedings{kennewell2013overview,
+  title={An overview of space situational awareness},
+  author={Kennewell, John A and Vo, Ba-Ngu},
+  booktitle={Proceedings of the 16th International Conference on Information Fusion},
+  pages={1029--1036},
+  year={2013},
+  organization={IEEE}
+}
+
+
+@article{munir2022situational,
+  title={Situational awareness: techniques, challenges, and prospects},
+  author={Munir, Arslan and Aved, Alexander and Blasch, Erik},
+  journal={AI},
+  volume={3},
+  number={1},
+  pages={55--77},
+  year={2022},
+  publisher={MDPI}
+}
+
+
+@article{oltrogge2019technical,
+  title={The technical challenges of better space situational awareness and space traffic management},
+  author={Oltrogge, Daniel L and Alfano, Salvatore},
+  journal={Journal of Space Safety Engineering},
+  volume={6},
+  number={2},
+  pages={72--79},
+  year={2019},
+  publisher={Elsevier}
+}
+
+@ARTICLE{isarimagingapproach2019,
+  author={Liu, Yifei and Yu, Weidong and Yang, Shenghui and Li, Shiqiang},
+  journal={IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing}, 
+  title={An Effective Space-Borne ISAR High-Resolution Imaging Approach for Satellite On-Orbit Based on Minimum Entropy Optimization}, 
+  year={2024},
+  volume={17},
+  number={},
+  pages={4523-4537},
+  keywords={Imaging;Radar imaging;Satellites;Orbits;Spaceborne radar;Space vehicles;Radar;2-D spatial variant phase errors;high-resolution imaging;minimum entropy;satellite on-orbit;space-borne inverse synthetic aperture radar (SBISAR)},
+  doi={10.1109/JSTARS.2024.3359264}
+}
+
+@mastersthesis{zuehlke2023autonomous,
+    title={Autonomous Space Surveillance for Arbitrary Domains},
+    author={Zuehlke, David},
+    school={Air Force Institute of Technology (AFIT)},
+    year={2023},
+    address={Wright-Patterson AFB, OH}
+}
+
+@inproceedings{haherty2016high,
+  title={A high fidelity approach to data simulation for space situational awareness missions},
+  author={Haherty, SP and Ellis Jr, H Benton},
+  booktitle={Proceedings of the Advanced Maui Optical and Space Surveillance Technologies Conference},
+  pages={57},
+  year={2016}
+}
+
+@article{altinicsik2023evaluating,
+    title={Evaluating the Accuracy and Robustness of Initial Orbit Determination Methods for {SSA} in Low Earth Orbit Using Real Observation Data},
+    author={Alt{\i}n{\i}{\c{s}}{\i}k, S. and Erkan, Y. B. and Hamurcu, E.},
+    journal={Journal of Space Safety Engineering},
+    volume={10},
+    number={4},
+    pages={412--424},
+    year={2023},
+    publisher={Elsevier}
+}
+
+@article{woolf1982high,
+  title={High resolution imaging from the ground},
+  author={Woolf, NJ},
+  journal={In: Annual review of astronomy and astrophysics. Volume 20.(A83-12176 02-90) Palo Alto, CA, Annual Reviews, Inc., 1982, p. 367-398.},
+  volume={20},
+  pages={367--398},
+  year={1982}
+}
+
+@misc{dolman_ssa_arthashastra,
+  author       = {Everett C. Dolman and US Defence Intelligence Agency},
+  title        = {Space Situational Awareness and the Utility of the Arthashastra},
+  year         = {2025},
+  howpublished = {\url{https://capssindia.org/wp-content/uploads/2025/10/1-Ritesh-Suri.pdf}},
+  note         = {Accessed: 2026-04-02}
+}
+
+@article{singh2024space,
+  title={space Traffic MaNageMeNT: aN iNescapable NecessiTy},
+  author={Singh, Swaim Prakash},
+  journal={Air Power Journal},
+  volume={19},
+  number={1},
+  pages={21--41},
+  year={2024}
+}
+
+@article{thurber2014investigations,
+  title={Investigations of Hypervelocity Impact Physics},
+  author={Thurber, Andrew},
+  year={2014},
+  publisher={Virginia Tech}
+}
+
+ @article{liou2023orbital,
+    title={An update on the orbital debris environment},
+    author={Liou, Jer-Chyi},
+    journal={Orbital Debris Quarterly News},
+    volume={27},
+    number={1},
+    pages={1--8},
+    year={2023}
+}
+
+@article{astrakenzo,
+  title={Kenzo Sandenbergh Topic: Will the SpaceX Starlink satellites interfere with Earthbound Astronomy? You should consider both optical and radio-astronomy, including the possible effects on the SKA project.},
+  author={Astra, Per Aspera Ad}
+}
+
+ @misc{ enwiki:1346310973,
+    author = "{Wikipedia contributors}",
+    title = "List of Starlink and Starshield launches --- {Wikipedia}{,} The Free Encyclopedia",
+    year = "2026",
+    url = "https://en.wikipedia.org/w/index.php?title=List_of_Starlink_and_Starshield_launches&oldid=1346310973",
+    note = "[Online; accessed 2-April-2026]"
+  }
+
+@misc{esaSpaceEnvironment,
+    author={{European Space Agency}},
+    title={Space Environment Statistics: Space Debris User Portal},
+    howpublished={\url{https://sdup.esoc.esa.int/discosweb/statistics/}},
+    year={2026},
+    note={[Accessed: 2026-04-02]}
+}
+
+@article{kalur2020space,
+  title={Space object data association using spatial pattern recognition approaches},
+  author={Kalur, Aniketh and Szklany, Steven A and Crassidis, John L},
+  journal={The Journal of the Astronautical Sciences},
+  volume={67},
+  number={4},
+  pages={1708--1734},
+  year={2020},
+  publisher={Springer}
+}
+
+@inproceedings{hussein2016high,
+  title={A High Performance Computing Study of a Scalable FISST-Based Approach to Multi-Target, Multi-Sensor Tracking},
+  author={Hussein, Islam and Wilkins, Matthew P and Roscoe, Christopher WT and Faber, Weston and Chakravorty, Suman and Schumacher, Paul W},
+  booktitle={Advanced Maui Optical and Space Surveillance Technologies Conference},
+  pages={87},
+  year={2016}
+}
+
+@article{gagoroddas,
+    title={Iterated Posterior Linearization Filtering for Angles-Only Orbit Determination},
+    author={Gagoro-Ddas, M. and Delande, E. and Houssineau, J.},
+    journal={IEEE Transactions on Aerospace and Electronic Systems},
+    volume={57},
+    number={6},
+    pages={3890--3904},
+    year={2021}
+}
+
+@inproceedings{grattagliano2024early,
+  title={Early stage characterization of on-orbit fragmentation events},
+  author={Grattagliano, P and Mignocchi, A and Montaruli, MF and Di Lizia, Pierluigi and Di Cecco, A and Castronuovo, MM and others},
+  booktitle={22nd IAA Symposium on Space Debris (75th International Astronautical Congress)},
+  pages={658--669},
+  year={2024},
+  organization={International Astronautical Federation (IAF)}
+}
+
+@article{canoy2023debris,
+  title={Debris Survivability Study for Mega-Constellation Architectures},
+  author={Canoy, Joseph C},
+  year={2023}
+}
+
+@inproceedings{farneback2003,
+  author    = {Farneb\"{a}ck, Gunnar},
+  title     = {Two-Frame Motion Estimation Based on Polynomial Expansion},
+  booktitle = {Scandinavian Conference on Image Analysis},
+  pages     = {363--370},
+  year      = {2003},
+  publisher = {Springer}
+}
+ 
+@misc{kingma2014adam,
+  author        = {Kingma, Diederik P. and Ba, Jimmy},
+  title         = {Adam: {A} Method for Stochastic Optimization},
+  year          = {2014},
+  eprint        = {1412.6980},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG}
+}
+ 
+@misc{labbe2014kalman,
+    author       = {Labbe, Roger R.},
+    title        = {Kalman and {Bayesian} Filters in {Python}},
+    year         = {2014},
+    howpublished = {\url{https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python}},
+    note         = {[Online; accessed 2026]}
+}
+
+@article{mcdowell2020low,
+      title={The Low Earth Orbit Satellite Population and {Starlink}},
+      author={McDowell, Jonathan C.},
+      journal={The Astrophysical Journal Letters},
+      volume={892},
+      number={2},
+      pages={L36},
+      year={2020},
+      publisher={IOP Publishing},
+      doi={10.3847/2041-8213/ab8016}
+}
+
+
+@article{calabretta2002representations,
+    author    = {Calabretta, Mark R. and Greisen, Eric W.},
+    title     = {Representations of celestial coordinates in {FITS}},
+    journal   = {Astronomy \& Astrophysics},
+    volume    = {395},
+    number    = {3},
+    pages     = {1077--1122},
+    year      = {2002},
+    publisher = {EDP Sciences},
+    doi       = {10.1051/0004-6361:20021327}
+}
+
+@article{julier2004unscented,
+    author  = {Julier, Simon J. and Uhlmann, Jeffrey K.},
+    title   = {Unscented Filtering and Nonlinear Estimation},
+    journal = {Proceedings of the IEEE},
+    volume  = {92},
+    number  = {3},
+    pages   = {401--422},
+    year    = {2004},
+    publisher = {IEEE},
+    doi     = {10.1109/JPROC.2003.823141}
+}
+
+@book{vallado2013fundamentals,
+    author    = {Vallado, David A.},
+    title     = {Fundamentals of Astrodynamics and Applications},
+    edition   = {4th},
+    publisher = {Microcosm Press / Springer},
+    year      = {2013},
+    address   = {Hawthorne, CA}
+}
+
+@article{gooding1993new,
+    author    = {Gooding, R. H.},
+    title     = {A new procedure for the solution of the classical problem of minimal orbit determination from three observations},
+    journal   = {Celestial Mechanics and Dynamical Astronomy},
+    volume    = {66},
+    number    = {3},
+    pages     = {303--323},
+    year      = {1996},
+    publisher = {Springer}
+}
+
+@article{oh2009markov,
+    author    = {Oh, Songhwai and Russell, Stuart and Sastry, Shankar},
+    title     = {Markov Chain Monte Carlo Data Association for Multi-Target Tracking},
+    journal   = {IEEE Transactions on Automatic Control},
+    volume    = {54},
+    number    = {3},
+    pages     = {481--497},
+    year      = {2009},
+    publisher = {IEEE}
+}
+
+@inproceedings{chun2014falcon,
+    author    = {Chun, Francis and Tippets, Ronald and Della-Rose, Devin and Polidan, Ronald and Gretok, Bradley},
+    title     = {The {Falcon} Telescope Network},
+    booktitle = {Advanced Maui Optical and Space Surveillance Technologies Conference (AMOS)},
+    pages     = {22},
+    year      = {2014}
+}
+
+@article{jia2020spacedet,
+    author    = {Jia, Meng and Deng, Lei and Lv, Huan and Chen, Xiaolong and Liu, Haipeng},
+    title     = {{SpaceDet}: A Large-Scale Space-Based Image Dataset and Benchmark for Space Debris Detection},
+    journal   = {IEEE Transactions on Aerospace and Electronic Systems},
+    volume    = {57},
+    number    = {4},
+    pages     = {2451--2464},
+    year      = {2021},
+    publisher = {IEEE}
+}
+
+@article{lang2010astrometry,
+    author    = {Lang, Dustin and Hogg, David W. and Mierle, Keir and Blanton, Michael and Roweis, Sam},
+    title     = {{Astrometry.net}: Blind Astrometric Calibration of Arbitrary Astronomical Images},
+    journal   = {The Astronomical Journal},
+    volume    = {139},
+    number    = {5},
+    pages     = {1782--1800},
+    year      = {2010},
+    publisher = {IOP Publishing}
+}
+
+@misc{kaggleDebris2023,
+      author       = {{Kaggle Space Debris Community}},
+      title        = {Space Debris Optical Detection Challenge Dataset},
+      year         = {2023},
+      howpublished = {\url{https://www.kaggle.com/datasets}},
+      note         = {[Online; accessed 2026]}
+    }
+
+    @misc{roboflowDebris2023,
+      author       = {{Roboflow Universe}},
+      title        = {Space Debris Detection Computer Vision Dataset},
+      year         = {2023},
+      howpublished = {\url{https://universe.roboflow.com}},
+      note         = {[Online; accessed 2026]}
+    }
+
+    @misc{celestrakTLE,
+      author       = {Kelso, T. S.},
+      title        = {{CelesTrak}: Current and Historical Two-Line Element ({TLE}) Orbit Catalogs},
+      year         = {2026},
+      howpublished = {\url{https://celestrak.org}},
+      note         = {[Online; accessed 2026]}
+    }

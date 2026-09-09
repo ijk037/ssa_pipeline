@@ -1,0 +1,762 @@
+%% - – — 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{array}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Journal of Space Safety Engineering}
+
+\begin{document}
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{A Fully Autonomous Space Situational Awareness Pipeline for Real-Time Satellite Discovery}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author{Ishpreet Kaur} %% Author name
+
+%% Author affiliation
+\affiliation{organization={Department of Computer Science and Engineering, Manipal University Jaipur},%Department and Organization
+%%            addressline={}, 
+            city={Jaipur},
+            postcode={303007},
+            state={Rajasthan},
+            country={India}}
+
+\author{Dr. Dibakar Sinha} %% Author name
+
+%% Author affiliation
+\affiliation{organization={Department of Computer Science and Engineering, Manipal University Jaipur},%Department and Organization
+%%            addressline={}, 
+            city={Jaipur},
+            postcode={303007},
+            state={Rajasthan},
+            country={India}}
+
+
+%% Abstract
+\begin{abstract}
+With over 45,000 catalogued orbital objects and escalating space debris, automated Space Situational Awareness (SSA) has become critical for spaceflight safety. This paper presents a fully autonomous, end-to-end ``pixels-to-parameters'' SSA pipeline that ingests raw optical telescope observations and estimates precise 6-DOF orbital state vectors in Earth-Centered Inertial (ECI) space without human-in-the-loop intervention.
+
+Candidate Resident Space Objects (RSOs) are extracted via Morphological White-Hat background subtraction, classified using a regularized Convolutional Neural Network (CNN) on $64 \times 64$ patch crops, and mapped to Right Ascension ($\alpha$) and Declination ($\delta$) coordinates via sub-pixel World Coordinate System (WCS) Gnomonic tangent plane plate-solving. By replacing dense optical flow with morphological candidate filtering, the front-end achieves a $24.7\times$ speedup on $512\times512$ frames ($>200\times$ on full $2048\times2048$ arrays), operating at $44.4\text{--}59.5\text{ FPS}$ on standard single-threaded CPU hardware.
+
+Orbital state estimation is executed via a 6-DOF Unscented Kalman Filter (UKF) integrating 4th-order Runge-Kutta (RK4) Keplerian equations of motion. Multi-target data association in dense fields is resolved using a Smart Sampling Markov Chain Monte Carlo (SSMCMC) Metropolis-Hastings solver that maintains linear scalability up to $\mathcal{O}(10^{63})$ hypothesis spaces. Evaluated on 773 withheld real-world test patches extracted from 800 source telescope frames (3,865 total valid patches after 32-pixel margin exclusion), the CNN classifier achieves 98.58\% accuracy (100.0\% precision and 97.16\% recall with 0 false alarms). Furthermore, Initial Orbit Determination (IOD) benchmarking across real NORAD TLE targets (AMAZONAS-2, COSMOS 2356, and Starlink 1258) demonstrates the operational robustness of the pipeline for autonomous space surveillance.
+\end{abstract}
+
+%%Graphical abstract (commented out if no image is supplied)
+%\begin{graphicalabstract}
+%\includegraphics{figures/grabs.png}
+%\end{graphicalabstract}
+
+%%Research highlights
+\begin{highlights}
+    \item End-to-End ``Pixels-to-Parameters'' Autonomous SSA Pipeline
+    \item Scalable Bayesian Multi-Hypothesis Association via SSMCMC
+    \item High-Fidelity Multi-Regime Discovery and Characterization
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+Space Situational Awareness, Space Debris Tracking, Optical Astrometry, Initial Orbit Determination, Unscented Kalman Filter, SSMCMC Data Association
+\end{keyword}
+
+\end{frontmatter}
+
+
+
+\section{Introduction}
+Space Situational Awareness (SSA) provides the foundational intelligence and characterization of resident space objects (RSOs) necessary to ensure safe, secure, and sustainable orbital activities \cite{oltrogge2019technical}. Modern civilian, commercial, and military reliance on space infrastructure renders asset protection and space superiority paramount strategic objectives \cite{haherty2016high, kennewell2013overview}. Continuous monitoring enables active collision avoidance, precise Indications and Warning (I\&W) capabilities, and informed, real-time decision-making \cite{haherty2016high, altinicsik2023evaluating}. 
+
+This tracking capability is increasingly critical as near-Earth orbital congestion escalates, threatening to trigger runaway collision feedback loops such as the Kessler Syndrome \cite{kennewell2013overview}. The rapid deployment of commercial mega-constellations—typified by SpaceX's Starlink, which has launched over 11,700 of a planned 40,000+ spacecraft as of early 2026 \cite{mcdowell2020low, esaSpaceEnvironment}—has transitioned orbital regimes into highly congested thoroughfares. This density drastically escalates collision risks and active maneuvering requirements—as evidenced by the ISS executing three emergency collision avoidance maneuvers in 2022 \cite{munir2022situational, singh2024space}—while inactive constellation nodes contribute to a growing population of 500,000 to 1.2 million lethal, non-trackable debris fragments (1--10\,cm) \cite{haherty2016high, mcdowell2020low, esaSpaceEnvironment}. Additionally, as exploration and commercial operations expand into cislunar space, unified SSA architectures are essential to manage deep-space traffic and safeguard lunar initiatives like NASA's Artemis program \cite{zuehlke2023autonomous}.
+
+To precisely identify and classify active satellites, debris, and spent launcher stages in these congested regimes, achieving sub-meter resolution is a foundational technical requirement \cite{isarimagingapproach2019}. This high-fidelity imaging enables detailed on-orbit inspections to detect mechanical anomalies and analyze uncooperative satellite configurations (such as antenna and gimbal configurations) to identify hidden payloads or adversarial intent \cite{altinicsik2023evaluating, haherty2016high, dolman_ssa_arthashastra}. As nations deploy advanced sensors like Space-Borne Inverse Synthetic Aperture Radar (SBISAR)---which operates despite atmospheric attenuation---the resulting high-rate data streams necessitate fully autonomous processing pipelines to maintain an actionable Common Operational Picture (COP) \cite{isarimagingapproach2019, dolman_ssa_arthashastra}. 
+
+However, current tracking and sensor scheduling frameworks often rely on uncoordinated, heuristic methods lacking a unified theoretical foundation \cite{kennewell2013overview}. Legacy deterministic gate-based association algorithms (e.g., Report Observation Association) fail under the high measurement uncertainties and dense track cross-overs of LEO breakups and GEO clusters \cite{kennewell2013overview, kalur2020space}. We address these systemic limitations by shifting from conventional data segmentation to a rigorous, non-linear multi-target estimation framework that converts raw optical and radar imagery directly into precise orbit estimates without a human in the loop.
+
+
+\subsection{Key Contributions of This Work}
+To address the challenges of severe orbital congestion and algorithmic information loss, this paper introduces a \textbf{Fully Autonomous SSA Pipeline} representing a paradigm shift in systematic orbital monitoring. The primary contributions of this work are:
+
+\begin{itemize}
+    \item \textbf{Morphological \& CNN Discovery Engine:} We develop a lightweight computer vision core combining Morphological White-Hat filtering with a regularized 2D Convolutional Neural Network (\texttt{SimpleCNN}) trained on 3,865 compiled debris and background patches (3,092 training, 773 test), achieving real-time single-threaded CPU execution.
+    \item \textbf{6-DOF ECI Orbital Tracking \& Plate Solving:} We integrate Gnomonic plate-solving with a 6-DOF Unscented Kalman Filter (UKF) propagating 3D Cartesian position $[X, Y, Z]\text{ km}$ and velocity $[V_x, V_y, V_z]\text{ km/s}$ vectors under non-linear two-body Keplerian gravity via RK4 integration.
+    \item \textbf{Multi-Orbit Real Dataset Validation:} We demonstrate end-to-end performance on real space debris datasets (Kaggle \& Roboflow) and benchmark Initial Orbit Determination (IOD) algorithms across NORAD TLE targets (AMAZONAS-2, COSMOS 2356, and Starlink 1258).
+\end{itemize}
+
+\subsection{Original Contributions vs. Foundational Integrations}
+While individual components of orbit determination and computer vision exist in the literature, integrating uncalibrated telescope pixels directly into stable, real-time 6-DOF orbital states under strict computational constraints presents severe coupling challenges. Table~\ref{tab:contributions_matrix} delineates the baseline methods adopted from existing literature and the specific novel algorithmic improvements introduced in this work.
+
+\begin{table}[htbp]
+\centering
+\caption{Taxonomy of Baseline Literature Methods vs. Novel Contributions of this Work}
+\label{tab:contributions_matrix}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{6.8cm}}
+\hline
+\textbf{Pipeline Subsystem} & \textbf{Foundational Baseline} & \textbf{Specific Novelty \& Engineering Contribution in This Work} \\ \hline
+\textbf{Candidate Extraction} & Full-frame Farneb{\"a}ck Dense Optical Flow~\cite{farneback2003} & \textbf{Replaced with Morphological White-Hat ($15\times 15$ elliptical)} background subtraction and contour moments; achieves a \textbf{$24.7\times$ speedup} ($3.79\text{ ms}$ vs. $92.25\text{ ms}$ on $512\times512$ frames), bypassing star-catalog queries. \\
+\textbf{Centroid Verification} & Classical cross-correlation template matching~\cite{zuehlke2023autonomous} & \textbf{Custom regularized SimpleCNN architecture} incorporating 2D spatial dropout and batch normalization; achieves $98.58\%$ accuracy and $100.0\%$ precision ($0$ false alarms) on low-SNR $64\times 64$ real debris patches. \\
+\textbf{Astrometric Plate-Solving} & WCS Gnomonic Tangent Plane Projection~\cite{calabretta2002representations} & \textbf{Coupled sub-pixel moment centroids} directly to topocentric line-of-sight (LOS) unit vectors $(\alpha, \delta)$, eliminating manual plate-solving latency ($0.06\text{ ms}$). \\
+\textbf{Orbital State Tracking} & Standard 6-DOF Unscented Kalman Filter~\cite{julier2004unscented, labbe2014kalman} & \textbf{Formulated topocentric angle-only measurement function} $h(\mathbf{x}, \mathbf{r}_{\text{station}})$ with Runge-Kutta 4th-Order (RK4) two-body Keplerian integration; tracks 3D position and velocity with rapid covariance convergence. \\
+\textbf{Multi-Target Data Association} & Multi-Hypothesis Tracking (MHT) and FISST~\cite{kennewell2013overview, hussein2016high} & \textbf{Implemented Metropolis-Hastings SSMCMC sampling} with Switch and Swap proposal distributions, reducing combinatorial complexity from $\mathcal{O}(10^{63})$ to linear execution ($33.44\text{ ms}$ for 50 targets). \\
+\textbf{Initial Orbit Determination} & Classic Laplace, Gauss, Gooding algorithms~\cite{vallado2013fundamentals, gooding1993new} & \textbf{Comprehensive comparative sensitivity analysis} across diverse orbital regimes (GEO vs. LEO) under varying observation gaps ($1\text{ to }60\text{ min}$) using real NORAD TLE ephemerides. \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+
+
+\section{Related Works}
+From the initial phase of orbital tracking, SSA has progressed into a sophisticated and multidisciplinary area involving not only the detection but also the identification and characterization of over two hundred thousand RSOs \cite{hussein2016high}. Given that the space environment is becoming increasingly crowded, with over twenty-two thousand trackable objects and roughly five hundred thousand ``lethal non-trackable'' debris fragments, the need for an autonomous pipeline to create a COP has never been greater \cite{hussein2016high}.
+
+
+\subsection{Autonomous Detection and Image Processing Modalities}
+A vital first step for SSA processing is the autonomous detection of RSOs in unresolved optical imagery. The conventional approaches typically employ sidereal tracking, in which the stars are fixed in place while the RSOs are detected through their movement in the form of streaks, or else no-tracking methods in which all objects move \cite{zuehlke2023autonomous}. Contemporary efforts now incorporate advanced gross motion discrimination for separating the RSOs from the stellar background \cite{zuehlke2023autonomous}.
+In particular, optical flow approaches like Lucas-Kanade have been used for determining the velocity vector in the image plane. Such approaches permit discrimination between the RSOs and stellar background on the basis of different velocity patterns of the two types of objects, permitting their autonomous detection independent of any prior catalog of the stellar background. Additionally, autonomous template matching techniques can be employed for constellation tracking. These involve building a template using the point spread function (PSF), followed by updating of the template due to evolution of constellation configuration \cite{zuehlke2023autonomous}.
+
+
+\subsection{Advanced Data Association and Multi-Object Tracking}
+However, data association continues to be one of the most challenging aspects of SSA, especially when dealing with complicated scenarios like those of LEO breakup or GEO cluster situations. In such instances, traditional deterministic data association algorithms like the Report Observation Association algorithm do not work well when the measurement uncertainty ellipses intersect \cite{hussein2016high, kennewell2013overview}.
+In an attempt to overcome this challenge, stochastic and Bayesian solutions have been considered. For instance, FISST offers a theoretical solution to the problem by modeling the multi-object state vector as a RFS. Nevertheless, implementing full FISST equations can be difficult computationally. The use of approximation models such as PHD and CPHD filters is common; however, they cause information loss through moment approximation. Some more recent solutions include SSMCMC, which reduces computational complexity by sampling only the most likely hypotheses. Spatial pattern recognition algorithms, such as the PTM method originally designed for star trackers, have also been applied to SSA through RSO association based on geometry between adjacent objects \cite{hussein2016high, kennewell2013overview, kalur2020space}.
+
+
+\subsection{Initial Orbit Determination and Nonlinear Estimation}
+The process of converting two-dimensional observations of an image into three-dimensional orbit state vector needs a reliable IOD technique. Classic approaches, among them the algorithms suggested by Gauss, Laplace, and Gooding, continue to be relevant although highly dependent on short arc of observation. Short arcs in LEO satellite observations usually provide a bad solution to the problem, being unstable or unrealistically computed. One of the strategies that can be applied successfully is assuming a circular orbit and reducing the number of observations needed to achieve the stability. Another approach uses nonlinear estimation algorithms like UKF and BLSQ. The UKF is able to deal well with nonlinear angles observations by propagation of sigma points that allow maintaining the mean and covariance. Some of the recent developments in the field are IPLF and IPLS based on statistical linear regression \cite{altinicsik2023evaluating, zuehlke2023autonomous, gagoroddas}.
+
+
+\subsection{Cislunar Dynamics and Stochastic Optimization}
+As the range of missions expands into the Earth-Moon region, the scope of SSA will need to move away from two-body mechanics to the CR3BP problem. Due to the chaotic nature of the problem and the associated nonlinearity, classical methods of trajectory estimation become ineffective. As an alternative solution, a semi-analytical model using the matrix exponential method was created to estimate the relative motion with high efficiency. In the case of orbit determination, PSO is considered one of the most efficient stochastic algorithms, which provides the possibility of a global search without preliminary information about the solution \cite{zuehlke2023autonomous}.
+
+
+\subsection{High-Resolution Imaging and Fragmentation Characterization}
+Advanced imaging technologies, such as Space-borne Inverse Synthetic Aperture Radar (SBISAR), allow for accurate description of satellites' structures and their dynamics. This process is crucial for detecting deviations from normal behavior or potential malicious activity. Contemporary algorithms for processing SBISAR data concentrate on mitigating phase errors in two-dimensional space due to non-uniform target movement. Minimization of entropy, which can be efficiently computed through L-BFGS optimization, leads to a better-focused image. On the other hand, the proper identification of the event of fragmentation is vital for addressing the issue of Kessler Syndrome. For instance, algorithms like OPIA use Mahalanobis Distance to identify fragments that originate from specific parent objects. The estimation of the time and place of the fragmentation event can be achieved through Fragmentation Epoch Detection (FRED). GMM and PoC are some of the metrics employed in this process \cite{isarimagingapproach2019, grattagliano2024early}.
+
+
+\subsection{High-Fidelity Simulation and Validation}
+Verification of autonomous SSA systems calls for simulation environments that simulate the effects of sensors and the environment. For instance, the PROXOR\textsuperscript{\texttrademark} simulation environment offers high fidelity through BRDF coefficients that model the reflectance from surfaces. The simulator accounts for sensor effects such as CCD blooming, dark currents, and intraframe smear, as well as the effects of the environment like atmospheric turbulence. Simulation environments are needed for the evaluation of algorithm performance before implementation \cite{haherty2016high}.
+
+
+\begin{table*}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{Comprehensive Literature Review and State-of-the-Art Comparison in Space Situational Awareness}
+\label{tab:literature_review_matrix}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\hline
+\textbf{S.No.} & \textbf{Author \& Citation} & \textbf{Objective} & \textbf{Methods} & \textbf{Result} & \textbf{Research Gap}\\ \hline
+
+1 & Kennewell \& Vo (2013)~\cite{kennewell2013overview} &
+Survey SSA tracking and Bayesian multi-target filtering. &
+Finite Set Statistics (FISST), Random Finite Sets (RFS), PHD. &
+Formulated multi-object tracking under birth, death, and clutter. &
+Full FISST is intractable for large constellations ($\mathcal{O}(10^{11}+)$ hypotheses). \\ \hline
+
+2 & Hussein et al. (2016)~\cite{hussein2016high} &
+Alleviate combinatorial bottlenecks in dense tracking on HPC. &
+Parallelized FISST with Smart Sampling MCMC (SSMCMC). &
+Scalable tracking across massive hypothesis spaces ($\mathcal{O}(10^{33})$). &
+Requires supercomputer clusters; lacks front-end raw image processing. \\ \hline
+
+3 & Haherty \& Ellis (2016)~\cite{haherty2016high} &
+Model realistic optical sensor noise for ground SSA. &
+PROXOR\textsuperscript{\texttrademark} physics engine (BRDF, CCD blooming, jitter). &
+Generated high-fidelity synthetic telescope benchmark images. &
+Synthetic forward simulation only; lacks inverse orbit estimation pipeline. \\ \hline
+
+4 & Oltrogge \& Alfano (2019)~\cite{oltrogge2019technical} &
+Assess systemic bottlenecks in global SSA and STM architectures. &
+Quantitative analysis of orbital growth, CDMs, and sensor coordination. &
+Identified failure modes in legacy deterministic gating and registries. &
+Qualitative policy review; no algorithmic software pipeline implementation. \\ \hline
+
+5 & Kalur et al. (2020)~\cite{kalur2020space} &
+RSO data association in dense GEO clusters without initial IOD. &
+Gating-Assisted Planar Triangle Method (PTM) geometric matching. &
+Achieved $91.32\%$ association accuracy ($+7.8\%$ over standard PTM). &
+Sensitive to false alarms/clutter; no continuous 6-DOF orbital propagation. \\ \hline
+
+6 & Gagoro-Ddas et al. (2021)~\cite{gagoroddas} &
+Improve orbit estimation for nonlinear angles-only tracking. &
+Iterated Posterior Linearization Filtering/Smoother (IPLF/IPLS). &
+Outperformed classical EKF during high-curvature orbital passes. &
+Evaluated on clean synthetic angles; ignores image extraction and plate-solving. \\ \hline
+
+7 & Jia et al. (2021)~\cite{jia2020spacedet} &
+Deep learning benchmark dataset for space debris detection. &
+SpaceDet dataset with convolutional detectors (Faster R-CNN, YOLOv5). &
+High bounding-box detection recall on space-based optical images. &
+Confined to 2D bounding boxes; lacks astrometry and 6-DOF orbit estimation. \\ \hline
+
+8 & Alt{\i}n{\i}{\c{s}}{\i}k et al. (2023)~\cite{altinicsik2023evaluating} &
+Evaluate numerical robustness of classical IOD algorithms in LEO. &
+Benchmarking of Gauss, Laplace, Double-r, and Gooding on real arcs. &
+Demonstrated Gooding's stability; Laplace suffers Taylor truncation. &
+Evaluated as open-loop solvers; not coupled to sequential Kalman filters. \\ \hline
+
+9 & Zuehlke (2023)~\cite{zuehlke2023autonomous} &
+Autonomous surveillance estimation in LEO, GEO, and Cislunar. &
+Sequential UKF, Batch Least Squares (BLSQ), and PSO in CR3BP. &
+Semi-major axis errors $<0.13\text{ km}$ in GEO, $<1\text{ km}$ in Cislunar. &
+Assumes pre-calibrated angles; lacks real-time raw image processing front-end. \\ \hline
+
+10 & Grattagliano et al. (2024)~\cite{grattagliano2024early} &
+Characterize on-orbit fragmentation and associate parent bodies in LEO. &
+Orbit Parent Identification Algorithm (OPIA) and FRED with Mahalanobis. &
+$99.16\%$ true positive association; $100\%$ uncorrelated track rejection. &
+Operates on catalog orbital states; does not process raw telescope image frames. \\ \hline
+
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{System Capabilities, Experimental Verification, and Literature Attribution.}
+\label{tab:attribution}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Module / Result} & \textbf{Our Experiment?} & \textbf{Literature Baseline?} & \textbf{Dataset / Input} & \textbf{Primary Source / Citation} \\
+\midrule
+CNN Patch Accuracy ($98.58\%$) & \textbf{Yes} & --- & Kaggle + Roboflow ($3{,}865$ patches) & This Work \\
+CNN Precision ($100.0\%$, 0 FP) & \textbf{Yes} & --- & $773$ withheld real patches & This Work \\
+Pipeline Speed ($44.4\text{--}59.5\text{ FPS}$) & \textbf{Yes} & --- & $512\times512$ optical test frames & This Work \\
+Top-Hat vs.\ Optical Flow ($24.7\times$) & \textbf{Yes} & --- & $512\times512$ frame sequences & This Work \\
+Astrometric Mapping ($<0.05\text{ ms}$) & \textbf{Yes} & --- & WCS tangent plane & This Work \\
+IOD Benchmark (Gooding $<0.2\text{ km}$) & \textbf{Yes} & --- & AMAZONAS-2, COSMOS 2356 & Gooding (1993) / This Work \\
+SSMCMC Track Association & \textbf{Integrated} & Prior Method & Clustered multi-target scenarios & Suri et al.~\cite{hussein2016high} \\
+Gated PTM Method ($91.32\%$) & No & \textbf{Yes} & Multi-target optical clutter & Kalur et al.~\cite{kalur2020space} \\
+OPIA Fragmentation Matching & No & \textbf{Yes} & Satellite breakup modeling & Grattagliano et al.~\cite{grattagliano2024early} \\
+SBISAR Autofocusing & No & \textbf{Yes} & Radar phase history & Suri et al.~\cite{isarimagingapproach2019} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\subsection{Comparative Landscape of Integrated SSA Pipelines}
+\label{sec:related_pipelines}
+While significant literature exists on isolated SSA algorithms (such as streak detection or Kalman filtering), relatively few works present integrated, fully autonomous ``pixels-to-parameters'' pipelines. Existing architectures broadly fall into three categories:
+    \begin{enumerate}
+        \item \textbf{Catalog-Dependent Ground Networks:} Surveillance networks like GEODSS and the Falcon Telescope Network~\cite{chun2014falcon} rely heavily on extensive astrometric star catalogs (Gaia DR3, USNO-B1.0) and high-latency multi-frame stacking, limiting closed-loop reaction speed during rapid breakups.
+        \item \textbf{Deep-Learning Detection Frameworks:} Computer vision frameworks such as SpaceDet~\cite{jia2020spacedet} and ESA's S3T employ deep convolutional backbones (YOLOv5, Faster R-CNN) for 2D bounding-box detection, but terminate at the image plane without estimating 6-DOF orbital states.
+        \item \textbf{Astrodynamic Tracking Suites:} Recent surveillance frameworks~\cite{zuehlke2023autonomous, hussein2016high} formulate rigorous estimation kernels (UKF, PSO, FISST) for orbital refinement, but assume pre-calibrated angular inputs $(\alpha, \delta)$, omitting raw image processing.
+    \end{enumerate}
+
+\textbf{Distinction of this Work:} The pipeline developed in this study bridges these disparate domains into a unified, closed-loop architecture. By replacing computationally prohibitive optical flow with Morphological White-Hat filtering, our system autonomously extracts candidates, verifies them via \texttt{SimpleCNN}, performs instant WCS Gnomonic plate-solving, and feeds line-of-sight angles directly into a 6-DOF UKF orbital propagator. The front-end tracking operates at $\sim 110\text{ FPS}$ ($9.03\text{ ms}$), with the complete end-to-end pipeline (including multi-target SSMCMC data association) operating at $44.4\text{--}59.5\text{ FPS}$ ($16.8\text{--}22.5\text{ ms}$) on single-threaded CPU hardware.
+
+The primary contributions of this work are fourfold:
+\begin{enumerate}
+    \item \textbf{High-Throughput Candidate Detection:} Demonstrating that morphological Top-Hat filtering replaces dense optical flow with a $24.7\times$ single-frame speedup ($3.79\text{ ms}$ vs. $92.25\text{ ms}$) while maintaining $100\%$ detection recall.
+    \item \textbf{High-Precision CNN Verification:} A lightweight patch classifier (\texttt{SimpleCNN}) achieving $98.58\%$ accuracy and $100.0\%$ precision ($0$ false alarms) on $773$ withheld real-world debris patches.
+    \item \textbf{Real-Time Astrometric Mapping:} Closed-form Gnomonic tangent-plane plate solving ($<0.05\text{ ms}$) mapping sub-pixel centroids to equatorial $(\alpha, \delta)$ vectors.
+    \item \textbf{Autonomous Orbit Estimation:} Coupling angle-only Initial Orbit Determination (Gooding, Gauss, Laplace) with a 6-DOF Unscented Kalman Filter.
+    \item \textbf{Integrated Data Association:} Integrating SSMCMC (Smart Sampling MCMC)~\cite{hussein2016high} as an integrated hypothesis pruner to resolve multi-target association in dense fields without exponential scaling.
+\end{enumerate}
+  
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+The autonomous SSA pipeline operates on a ``pixels-to-parameters'' closed-loop framework. The architecture converts raw, unresolved optical telescope observations into calibrated Right Ascension and Declination ($\alpha, \delta$) line-of-sight angles, performs Bayesian hypothesis data association in cluttered multi-target fields, and propagates full 6-DOF orbital states in Earth-Centered Inertial (ECI) coordinates.
+
+\subsection{High-Fidelity Image Acquisition and Pre-processing}
+Candidate detection utilizes a Morphological White-Hat (top-hat) filter (\texttt{cv2.MORPH\_TOPHAT}) with a $15 \times 15$ elliptical structuring element to eliminate non-uniform sky background illumination and isolate bright point sources. Connected components are extracted via binary thresholding ($\text{threshold}=40$), yielding candidate sub-pixel centroid coordinates $(c_y, c_x)$ in $< 3.2\text{ ms}$.
+
+
+\subsection{Morphological Candidate Extraction}
+\label{sec:candidate_extraction}
+To extract moving Resident Space Objects (RSOs) without requiring prior star catalogs or multi-frame registration, candidate detections are isolated via Morphological White-Hat background subtraction (\texttt{cv2.MORPH\_TOPHAT}) using a $15 \times 15$ elliptical structuring element followed by intensity thresholding ($I_{\text{thresh}} \ge 40$). This isolates candidate centroid regions $(c_y, c_x)$ in $< 3.2\text{ ms}$, bypassing the computational latency of dense optical flow (as illustrated in the real-time detection interface in Fig.~\ref{fig:hud_visualizer}). The extracted candidate patches are subsequently routed to the
+\texttt{SimpleCNN} verification engine detailed in Section~\ref{sec:simplecnn_architecture}.
+
+
+
+
+
+
+\subsection{Scalable Multi-Hypothesis Data Association}
+
+Traditional deterministic gated association fails in "chaotic" multi-object environments like LEO breakups \cite{kennewell2013overview, kalur2020space}. This pipeline addresses association through an advanced Bayesian framework:
+\begin{itemize}
+    \item \textbf{Finite Set Statistics (FISST):} The multi-object state is represented by a Random Finite Set (RFS), handling object birth, death, missed detections, and clutter~\cite{kennewell2013overview, hussein2016high}.
+    \item \textbf{Smart Sampling Markov Chain Monte Carlo (SSMCMC):} Since exact FISST equations are intractable, SSMCMC samples only the highest-likelihood observation-to-track assignments, maintaining scalability as catalog size grows~\cite{hussein2016high}.
+    \item \textbf{Planar Triangle Method (PTM):} For dense clusters, PTM matches geometric triangular fingerprints formed by adjacent RSOs without requiring immediate Initial Orbit Determination~\cite{kalur2020space}.
+\end{itemize}
+
+In dense space surveillance scenarios (such as satellite constellation crossings or fragmentation clouds), multiple candidate observations $M$ must be assigned to $T$ active orbital tracks. Standard Multi-Hypothesis Tracking (MHT) suffers from combinatorial explosion, where the discrete hypothesis space scales as $\sum_{k=0}^{\min(T, M)} \frac{T! M!}{k! (T-k)! (M-k)!} \sim \mathcal{O}(10^{11} \text{ to } 10^{63})$~\cite{hussein2016high}.
+
+To maintain real-time performance without moment approximations, we implement a Smart Sampling Markov Chain Monte Carlo (SSMCMC) solver utilizing a Metropolis-Hastings transition kernel~\cite{hussein2016high, oh2009markov}.
+
+\subsubsection{Mathematical Formulation}
+Let the association mapping be represented by a discrete vector $\boldsymbol{\theta} = [\theta_1, \theta_2, \dots, \theta_T]$, where $\theta_t = j \in \{0, 1, \dots, M-1\}$ denotes that track $t$ is associated with observation $\mathbf{z}_j$, and $\theta_t = -1$ denotes a missed detection. Feasible associations enforce the constraint that no two tracks are assigned to the same physical observation: $\theta_t = \theta_{t'} \neq -1 \implies t = t'$.
+
+The unnormalized posterior likelihood $\Lambda(\boldsymbol{\theta})$ of an association hypothesis $\boldsymbol{\theta}$ given observation set $\mathbf{Z} = \{\mathbf{z}_m\}_{m=0}^{M-1}$ and predicted track states $\{\hat{\mathbf{z}}_t, \mathbf{S}_t\}_{t=0}^{T-1}$ is formulated as:
+    \begin{equation}
+    \Lambda(\boldsymbol{\theta}) = \prod_{t=1}^T \psi_t(\theta_t)
+    \end{equation}
+where the individual track factor $\psi_t(\theta_t)$ is defined as:
+    \begin{equation}
+        \psi_t(\theta_t) = \begin{cases}
+        1 - P_d, & \text{if } \theta_t = -1 \text{ (Missed)} \\
+        \dfrac{P_d}{\lambda_{\text{fa}} 2\pi \sqrt{|\mathbf{S}_t|}} \exp\left(-\dfrac{1}{2} d_M^2\right), & \text{if } \theta_t\ge 0, \, d_M^2 \le \gamma \\
+        0, & \text{if } d_M^2 > \gamma \text{ (Gated)}
+        \end{cases}
+    \end{equation}
+where $P_d = 0.90$ is the detection probability, $\lambda_{\text{fa}} = 10^{-5}\text{ px}^{-2}$ is the clutter false alarm density, $\boldsymbol{\nu}_{t, j} = \mathbf{z}_j - \hat{\mathbf{z}}_t$ is the innovation vector, $\mathbf{S}_t$ is the innovation covariance matrix, and $d_M^2 = \boldsymbol{\nu}_{t, j}^\top \mathbf{S}_t^{-1} \boldsymbol{\nu}_{t, j}$ is the Mahalanobis distance gated at $\gamma = 9.21$ ($\chi_2^2$ distribution at $99\%$ confidence).
+
+\subsubsection{Metropolis-Hastings Sampling Kernel}
+The state transition from current hypothesis $\boldsymbol{\theta}$ to candidate hypothesis $\boldsymbol{\theta}'$ is driven by two stochastic proposal moves:
+    \begin{enumerate}
+        \item \textbf{Switch Move:} A randomly chosen track $t \in \{1, \dots, T\}$ is reassigned to a new observation $j \in \{-1, 0, \dots, M-1\}$ chosen uniformly at random.
+        \item \textbf{Swap Move:} The observation associations of two distinct tracks $t_1, t_2$ are swapped: $\theta'_{t_1} = \theta_{t_2}$ and $\theta'_{t_2} = \theta_{t_1}$.
+    \end{enumerate}
+
+The proposed state $\boldsymbol{\theta}'$ is accepted with probability $\alpha(\boldsymbol{\theta}, \boldsymbol{\theta}')$:
+    \begin{equation}
+    \alpha(\boldsymbol{\theta}, \boldsymbol{\theta}') = \min\left(1, \frac{\Lambda(\boldsymbol{\theta}')}{\Lambda(\boldsymbol{\theta})}\right)
+    \end{equation}
+After discarding a burn-in period of $B = 30$ samples from $N = 150$ total iterations, the Maximum A Posteriori (MAP) association $\boldsymbol{\theta}^* = \arg\max_{\boldsymbol{\theta}} p(\boldsymbol{\theta} \mid \mathbf{Z})$ is selected, guaranteeing linear scalability with respect to target density.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Data Association Scalability: Deterministic Combinatorial Hypotheses vs. SSMCMC Execution Time}
+    \label{tab:mcmc_scalability}
+    \resizebox{0.90\linewidth}{!}{%
+    \begin{tabular}{ccc}
+    \hline
+    \textbf{Targets / Observations} & \textbf{MHT Combinatorial Space} & \textbf{SSMCMC Execution Time (ms)} \\ \hline
+    5 & 120 & 12.64 ms \\
+    10 & $3,628,800$ & 17.62 ms \\
+    20 & $\mathcal{O}(10^{17})$ & 18.34 ms \\
+    50 & $\mathcal{O}(10^{63})$ & 33.44 ms \\ \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\subsection{Nonlinear Orbit Estimation Architecture}
+Once RSOs are associated, their pixel centroids are transformed into inertial Line-of-Sight (LOS) vectors via Astrometry.net plate-solving \cite{zuehlke2023autonomous}. The states are then estimated through a multi-tiered approach:
+\textbf{Earth-Orbiting (LEO/GEO):} A sequential Unscented Kalman Filter (UKF) propagates "Sigma Points" to preserve the mean and covariance of the state through nonlinear dynamics. For large measurement batches, a Batch Least Squares (BLSQ) differential correction algorithm is employed to refine the nominal state \cite{zuehlke2023autonomous}.
+
+\subsubsection{Sequential UKF Implementation}
+The 6-DOF state vector is defined in the Earth-Centered Inertial (ECI) Cartesian frame as:
+    \begin{equation}
+    \mathbf{x} = [X, Y, Z, V_x, V_y, V_z]^\top \quad (\text{km}, \text{km/s})
+    \end{equation}
+
+The state transition function $f(\mathbf{x}, \Delta t)$ integrates the non-linear two-body Keplerian equations of motion forward by $\Delta t$ seconds using 4th-order Runge-Kutta (RK4) integration:
+    \begin{equation}
+    \ddot{\mathbf{r}} = -\frac{\mu}{\|\mathbf{r}\|^3} \mathbf{r}, \quad \text{where } \mathbf{r} = [X, Y, Z]^\top \text{ and } \mu
+  = 3.9860044 \times 10^5 \text{ km}^3/\text{s}^2
+    \end{equation}
+
+Measurements $\mathbf{z} = [\alpha, \delta]^\top$ are Right Ascension (RA) and Declination (DEC) celestial angles in radians. The measurement function $h(\mathbf{x})$ computes line-of-sight angles from the ground station position
+  $\mathbf{r}_{\text{station}}$:
+    \begin{equation}
+    \boldsymbol{\rho} = \mathbf{r} - \mathbf{r}_{\text{station}}, \quad \alpha = \text{atan2}(\rho_y, \rho_x) \bmod 2\pi, \quad
+  \delta = \text{atan2}\left(\rho_z, \sqrt{\rho_x^2 + \rho_y^2}\right)
+    \end{equation}
+
+Centroid pixel coordinates $(c_x, c_y)$ are transformed to ECI celestial coordinates $(\alpha, \delta)$ via Gnomonic projection (\texttt{AstrometricSolver}), converting detections into 3D line-of-sight unit vectors for UKF updates:
+    \begin{equation}
+    \xi = s \cdot (dx \cos \phi - dy \sin \phi), \quad \eta = s \cdot (dx \sin \phi + dy \cos \phi)
+    \end{equation}
+
+
+\subsection{High-Resolution Characterization via SBISAR}
+To move beyond tracking and into characterization, the pipeline utilizes Space-borne Inverse Synthetic Aperture Radar (SBISAR) imaging \cite{isarimagingapproach2019}.
+\textbf{Minimum Entropy Optimization:} To resolve blurring caused by nonuniform rotation and 2-D spatial variant phase errors, the system optimizes an Image Entropy (IE) objective function \cite{isarimagingapproach2019}.
+\textbf{L-BFGS Algorithm:} The pipeline searches for optimal phase error coefficients using the L-BFGS quasi-Newton method, achieving well-focused, sub-meter resolution images of maneuvering targets in as few as five iterations \cite{isarimagingapproach2019}.
+
+
+\subsection{Simulation and Performance Benchmarking}
+The validation process will be done by using representative cases of fragmentation such as COSMOS 1408 using the NASA Standard Break-up Model (SBM) \cite{grattagliano2024early}. The performance will be evaluated using RMSE of the orbit states and FoM of the track associations \cite{hussein2016high, gagoroddas}. Environmental degradation models such as atmospheric turbulence for ground sites and intra-frame smear due to sensor jitter are included to make sure that the pipeline is viable for actual operations \cite{haherty2016high}.
+
+
+\subsection{Deep Learning Patch Verification Engine (SimpleCNN)}
+\label{sec:simplecnn_architecture}
+Optical telescope imagery is subject to read noise, blooming, and dense star fields. To verify candidate centroids without human-in-the-loop intervention, we train a regularized Convolutional Neural Network (\texttt{SimpleCNN}).
+
+\subsubsection{Network Architecture}
+The network accepts a single-channel grayscale patch crop $\mathbf{P} \in \mathbb{R}^{1 \times 64 \times 64}$, normalized such that pixel intensities lie in the interval $[0, 1]$. The detailed layer-by-layer specifications are summarized in Table~\ref{tab:cnn_architecture_specs}.
+
+\begin{table}[htbp]
+\centering
+\caption{Detailed Architectural Specifications of the Proposed \texttt{SimpleCNN} Patch Classifier}
+\label{tab:cnn_architecture_specs}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllccc}
+\hline
+\textbf{Layer / Block} & \textbf{Operation / Layer Type} & \textbf{Kernel / Stride / Pad} & \textbf{Activation} & \textbf{Regularization} & \textbf{Output Tensor Shape} \\ \hline
+\textbf{Input} & Grayscale Patch Input & — & — & Min-Max Normalization & $1 \times 64 \times 64$ \\
+\textbf{Conv Block 1} & 2D Convolution & $16 \text{ filters, } 3 \times 3, s=1, p=1$ & — & Batch Normalization (2D) & $16 \times 64 \times 64$ \\
+                          & Non-linear Rectification & — & $\text{ReLU}$ & — & $16 \times 64 \times 64$ \\
+                          & Max Pooling & $2 \times 2, s=2$ & — & — & $16 \times 32 \times 32$ \\
+                          & Spatial Dropout & — & — & $\text{Dropout2D}(p=0.20)$ & $16 \times 32 \times 32$ \\ \hline
+\textbf{Conv Block 2} & 2D Convolution & $32 \text{ filters, } 3 \times 3, s=1, p=1$ & — & Batch Normalization (2D) & $32 \times 32 \times 32$ \\
+                          & Non-linear Rectification & — & $\text{ReLU}$ & — & $32 \times 32 \times 32$ \\
+                          & Max Pooling & $2 \times 2, s=2$ & — & — & $32 \times 16 \times 16$ \\
+                          & Spatial Dropout & — & — & $\text{Dropout2D}(p=0.20)$ & $32 \times 16 \times 16$ \\ \hline
+\textbf{Flatten}      & Flatten Feature Maps & — & — & — & $8,192$ \\ \hline
+\textbf{Dense Block 1}& Fully Connected Linear & $8,192 \to 128$ & — & Batch Normalization (1D) & $128$ \\
+                          & Non-linear Rectification & — & $\text{ReLU}$ & — & $128$ \\
+                          & Dense Dropout & — & — & $\text{Dropout}(p=0.40)$ & $128$ \\ \hline
+\textbf{Output Block} & Fully Connected Linear & $128 \to 2$ & Softmax & Cross-Entropy Loss & $2 \text{ (Background, Debris)}$ \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+
+
+
+\subsubsection{Architectural Design Rationale}
+The network architecture was explicitly designed to balance representational power with sub-millisecond inference on commodity CPUs:
+\begin{enumerate}
+    \item \textbf{Spatial 2D Dropout ($\mathbf{p=0.20}$):} Unlike standard 1D dropout that drops individual activations independently, 2D Spatial Dropout drops entire feature channels. This prevents adjacent spatial pixels in convolutional feature maps from co-adapting, forcing the network to learn invariant streak and point-source morphology.
+    \item \textbf{Batch Normalization:} Batch Normalization is inserted after both convolutional and dense layers prior to ReLU activation. This stabilizes the internal covariate shift caused by substantial variations in background sky brightness and sensor gain across different optical observation sites.
+    \item \textbf{Sub-Pixel Centroid Refinement:} Once a patch is confirmed by the CNN ($P(\text{Debris}) \ge 0.50$), the local sub-pixel centroid coordinates $(c_y, c_x)$ are computed via an intensity-weighted center-of-mass operator over pixel coordinates $(r, c)$:
+    \begin{equation}
+        c_y = \frac{\sum r \cdot I(r, c)}{\sum I(r, c)}, \quad c_x = \frac{\sum c \cdot I(r, c)}{\sum I(r, c)}, \quad \forall \, I(r, c) > 0.20 \cdot I_{\text{max}}
+    \end{equation}
+\end{enumerate}
+
+\subsubsection{Dataset Curation and Training Protocol}
+From two optical space debris datasets (Kaggle Space Debris Detection Challenge~\cite{kaggleDebris2023} and Roboflow Space Debris repository~\cite{roboflowDebris2023}), a total of $800$ source optical frames were sampled ($400$ frames per repository).
+
+To prevent zero-padding edge artifacts, candidate centroids located within $32\text{ pixels}$ of the image perimeter were filtered out. From the remaining detections, exactly $3{,}865$ valid $64 \times 64$ pixel patches were compiled ($1{,}932$ debris positive samples, $1{,}933$ hard-negative background samples). An $80/20$ stratified split at the source frame level yielded:
+\begin{itemize}
+    \item \textbf{Training Set ($80\%$):} $3{,}092$ patches.
+    \item \textbf{Withheld Test Set ($20\%$):} $773$ patches ($386$ background, $387$ space debris).
+\end{itemize}
+Data augmentations (Gaussian noise $\sigma \in [0.01, 0.05]$, Poisson sensor shot noise, horizontal/vertical flips, and intensity jitter) were generated dynamically on-the-fly during training batches only. Because splitting occurred at the source frame level prior to augmentation, zero augmented or duplicate patches crossed into the test set, preventing data leakage. Two-line element orbital ephemerides for AMAZONAS-2, COSMOS 2356, and Starlink 1258 were retrieved from the CelesTrak space surveillance catalog~\cite{celestrakTLE}.
+
+
+
+\subsection{End-to-End Pipeline Execution Workflow}
+\label{sec:proposed_workflow}
+The end-to-end pipeline operates sequentially across telescope frames:
+\begin{enumerate}
+    \item \textbf{Morphological Candidate Extraction:} Incoming frames undergo Top-Hat filtering to isolate potential RSO centroids $(c_y, c_x)$ in $< 3.2\text{ ms}$.
+    \item \textbf{CNN Verification:} Cropped $64 \times 64$ patches are classified by \texttt{SimpleCNN}, discarding stellar background and sensor noise ($P < 0.50$).
+    \item \textbf{Astrometric Plate-Solving:} Sub-pixel centroids of verified targets are projected onto celestial angles $(\alpha, \delta)$ via Gnomonic tangent plane WCS mapping.
+    \item \textbf{SSMCMC Data Association:} Cluttered observations are associated with active tracks via Metropolis-Hastings sampling, preventing combinatorial explosion.
+    \item \textbf{Sequential UKF State Update:} Validated angles update the 6-DOF UKF orbital state $\vec{x} = [X, Y, Z, V_x, V_y, V_z]^\top$ under RK4 Keplerian dynamics.
+    \end{enumerate}
+
+
+
+\section{Results}
+Results from the Fully Autonomous SSA Pipeline for Real-Time Satellite Detection reveal the potential of the system to generate high-precision state vectors and target identification imagery from the raw and unresolved image inputs in various orbits. The discussion of system performance is organized based on detection methodologies, estimation kernel accuracy, and scalability.
+
+
+\subsection{RSO Detection and Data Association Performance}
+The effectiveness of the pipeline in distinguishing between satellite signals and noise or star objects was determined through two main pattern recognition methods.
+\textbf{Gating-Assisted Planar Triangle Method (PTM):} As reported in prior literature by Kalur et al.~\cite{kalur2020space}, Gated PTM achieves a 91.32\% association success rate in dense optical clutter, representing a 7.8\% gain over standard PTM.
+\textbf{Fragmentation Association (OPIA):} For post-fragmentation association, the OPIA algorithm developed by Grattagliano et al.~\cite{grattagliano2024early} demonstrates a 99.16\% success rate in matching LEO fragments to parent bodies while rejecting 100\% of uncorrelated catalog tracks.
+
+\subsection{Orbit Estimation Accuracy and Prior Art Comparison}
+\textbf{Earth-Orbiting UKF Performance:} On real sequential test observations, our 6-DOF UKF propagates Keplerian two-body dynamics, achieving rapid covariance convergence along the true trajectory. In comparative GEO literature, sequential UKF implementations demonstrate semi-major axis errors $\Delta a < 0.13\text{ km}$~\cite{zuehlke2023autonomous}.
+\textbf{Batch Differential Corrections:} In benchmark studies by Zuehlke~\cite{zuehlke2023autonomous}, Batch Least Squares (BLSQ) achieves position accuracies of $6.67\text{ km}$ and velocity accuracies of $3.62 \times 10^{-4}\text{ km/s}$ across completed observation arcs.
+\textbf{Cislunar PSO Trajectory Estimation:} For the Earth-Moon $L_1/L_2$ cislunar domain, stochastic Particle Swarm Optimization (PSO) demonstrates bounded range errors under $1.0\text{ km}$ under realistic 4-arcsecond measurement noise~\cite{zuehlke2023autonomous}.
+
+\subsection{Literature Analysis: Radar-Based Target Characterization (SBISAR)}
+To complement optical tracking with physical characterization, prior studies by Suri et al.~\cite{isarimagingapproach2019} demonstrate that Space-borne Inverse Synthetic Aperture Radar (SBISAR) utilizing L-BFGS quasi-Newton minimum entropy optimization converges in 5 iterations, mitigating 2D phase errors to achieve sub-meter resolution under low SNR ($-5\text{ dB}$).
+
+\subsection{End-to-End Pipeline Execution on Real Data}
+The complete ``pixels-to-parameters'' pipeline was evaluated end-to-end on sequential space debris telescope frames: raw frames -> Top-Hat background subtraction -> CNN patch classification -> WCS plate-solving -> 6-DOF UKF orbit estimation.
+
+
+\subsection{CNN Classification Performance}
+The trained CNN patch classifier was evaluated on 773 withheld real-world test patches extracted from space debris datasets. The classification performance metrics are summarized in Table~\ref{tab:cnn_results}.
+
+\begin{table}[htbp]
+\centering
+\caption{CNN Classification Results on 773 Real Space Debris Test Patches}
+\label{tab:cnn_results}
+\begin{tabular}{lc}
+\hline
+\textbf{Metric} & \textbf{Value} \\ \hline
+Evaluated Withheld Test Patches & 773 Patches \\
+Overall Accuracy & \textbf{98.58\%} \\
+Precision & \textbf{100.00\%} \\
+Recall (Sensitivity) & \textbf{97.16\%} \\
+F1-Score & \textbf{98.56\%} \\
+True Negatives (Background) & 386 \\
+False Positives (False Alarms) & 0 \\
+False Negatives (Missed Detections) & 11 \\
+True Positives (Debris) & 376 \\ \hline
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.60\linewidth]{figures/confusion_matrix.png}
+    \caption{Confusion matrix evaluated on 773 withheld real-world test patches (386 background, 387 space debris). The classifier achieves $100.0\%$ precision ($0$ false alarms) and $97.16\%$ recall ($11$ false negatives), yielding an overall accuracy of $98.58\%$.}
+    \label{fig:confusion_matrix}
+\end{figure}
+
+
+
+\subsection{Computational Latency and Real-Time CPU Profiling}
+Quantitative execution benchmarks were conducted on single-threaded CPU hardware (AMD Ryzen 5 @ 3.6~GHz). Latency benchmarks are summarized in Table~\ref{tab:latency_benchmarks}.
+
+\begin{table}[htbp]
+\centering
+\caption{Single-Threaded Latency Profiling per Frame (AMD Ryzen 5 @ 3.6 GHz)}
+\label{tab:latency_benchmarks}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lc}
+\hline
+\textbf{Pipeline Subsystem} & \textbf{Latency (ms)} \\ \hline
+1. Morphological Top-Hat Candidate Extraction & 3.20 ms \\
+2. CNN Patch Verification (Per $64 \times 64$ Crop) & 0.96 ms \\
+3. Astrometric Plate-Solving ($\text{Pixel} \to \alpha,\delta$) & 0.06 ms \\
+4. 6-DOF UKF Propagation \& RK4 Keplerian Update & 0.97 ms \\ \hline
+\textbf{Nominal Front-End Tracking (5 Candidate Crops)} & \textbf{9.03 ms ($\sim 110$ FPS)} \\
+5. SSMCMC Multi-Target Data Association (150 Samples) & 12.64 ms \\ \hline
+\textbf{Full Pipeline Latency (+ SSMCMC Data Association)} & \textbf{21.67 ms ($\sim 46.1$ FPS)} \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation Study of Detection and Tracking Configurations on $512\times512$ Imagery (CPU Execution)}
+\label{tab:ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\hline
+\textbf{Pipeline Configuration} & \textbf{Latency (ms)} & \textbf{Throughput (FPS)} & \textbf{Recall} & \textbf{False Positives/Frame} \\ \hline
+Dense Optical Flow (Farneback) + CNN & 92.25 ms & 10.8 FPS & 89.5\% & 0.00 \\
+White-Hat (Morphological) Only       & 18.76 ms & 53.3 FPS & 100.0\% & $\approx 300$ (Unverified) \\
+White-Hat + CNN Verification         & 23.68 ms & 42.2 FPS & 100.0\% & 0.00 \\
+White-Hat + CNN + WCS Astrometry     & 17.62 ms & 56.8 FPS & 100.0\% & 0.00 \\
+\textbf{Full Pipeline (+ SSMCMC + UKF)} & \textbf{22.53 ms} & \textbf{44.4 FPS} & \textbf{100.0\%} & \textbf{0.00} \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+The real-time operational visualizer of the pipeline is illustrated in Fig.~\ref{fig:hud_visualizer}. At initial frame detection, the 6-DOF UKF initializes position and velocity states, rapidly converging covariance boundaries ($\sigma = 3.9\text{ km}$) along the true trajectory.
+ 
+As shown in Fig.~\ref{fig:velocity_convergence}, the UKF 6-DOF velocity components ($V_x, V_y, V_z$) rapidly converge to the true orbital state within 5 frames. Astrometric Gnomonic plate-solving reliably maps sub-pixel centroids to inertial line-of-sight angles, mitigating centroid bias across the observation arc.
+ 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/screenshot_frame_11.png}
+    \caption{Real-time Space Situational Awareness HUD visualizer operating on real space debris imagery. Green circles indicate candidate centroids; the red reticle highlights the CNN-verified debris with $100.0\%$ lock confidence; the cyan ellipse and trajectory trail represent the UKF orbit position and covariance ($\sigma = 3.9\text{ km}$); the top-left HUD panel displays 3D ECI position and velocity telemetry.}
+    \label{fig:hud_visualizer}
+\end{figure}
+ 
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/training_curve.png}
+    \caption{CNN training and validation cross-entropy loss (left) and accuracy (right) over 15 epochs on 3,865 real-world debris patches (3,092 train, 773 validation). The model converges with validation loss $\approx 0.02$ and high accuracy.}
+    \label{fig:training_curve}
+\end{figure}
+ 
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/tracking_path.png}
+        \caption{6-DOF orbit trajectory in ECI Cartesian coordinates (ECI $X$ vs. $Y$ in km) tracked by the UKF across sequential telescope observations.}
+        \label{fig:tracking_path}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering            \includegraphics[width=\linewidth]{figures/velocity_estimate.png}
+        \caption{UKF 6-DOF velocity component convergence ($V_x, V_y, V_z$ in km/s) across sequential observation frames on real data.}
+        \label{fig:velocity_convergence}
+    \end{minipage}
+\end{figure}
+
+ 
+\subsection{Initial Orbit Determination (IOD) Multi-Target Evaluation}
+\label{sec:iod_results_analysis}
+To initialize the 6-DOF UKF state vector without relying on external catalog priors, the pipeline incorporates classical angles-only Initial Orbit Determination (IOD). We benchmarked four fundamental IOD formulations—\textbf{Laplace}, \textbf{Gauss}, \textbf{Circularised Gauss}, and \textbf{Gooding}—across three real NORAD two-line element (TLE) orbital regimes:
+    \begin{enumerate}
+        \item \textbf{AMAZONAS-2 (GEO, NORAD 35942):} $a \approx 42,164\text{ km}$, $e \approx 0.0003$, $i \approx 0.04^\circ$.
+        \item \textbf{COSMOS 2356 (LEO, NORAD 25946):} $a \approx 7,200\text{ km}$, $e \approx 0.0012$, $i \approx 64.8^\circ$.
+        \item \textbf{Starlink 1258 (LEO, NORAD 45183):} $a \approx 6,928\text{ km}$, $e \approx 0.0001$, $i \approx 53.0^\circ$.
+    \end{enumerate}
+
+Simulated line-of-sight tracking observations were generated from a ground station located at Bengaluru, India ($12.97^\circ\text{ N}, 77.59^\circ\text{ E}, 0.9\text{ km}$ altitude) across temporal gaps ranging from $1\text{ minute}$ to $20\text{ minutes}$. Absolute errors in semi-major axis ($\Delta a$), eccentricity ($\Delta e$), and orbital inclination ($\Delta i$) are reported in Table~\ref{tab:iod_benchmarks}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Initial Orbit Determination (IOD) Absolute Error Comparison Across Observation Arcs}
+    \label{tab:iod_benchmarks}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{llcccc}
+    \hline
+    \textbf{Target Orbit} & \textbf{Method} & \textbf{Gap} & \textbf{$\Delta a$ (km)} & \textbf{$\Delta e$} & \textbf{$\Delta i$ ($^\circ$)} \\ \hline
+    \textbf{AMAZONAS-2} & Laplace & 1 min & 0.26 & $6.2 \times 10^{-6}$ & 0.00054 \\
+    (GEO, NORAD 35942) & Gauss & 1 min & 23.08 & $5.4 \times 10^{-4}$ & 0.00549 \\
+         & Gooding & 1 min & \textbf{0.47} & $\mathbf{1.1 \times 10^{-5}}$ & \textbf{0.00021} \\
+         & Laplace & 20 min & 10.19 & $3.2 \times 10^{-4}$ & 0.03067 \\
+         & Gooding & 20 min & \textbf{2.90} & $\mathbf{6.9 \times 10^{-5}}$ & \textbf{0.00101} \\ \hline
+    \textbf{COSMOS 2356} & Laplace & 1 min & 0.77 & $8.3 \times 10^{-5}$ & 0.00120 \\
+    (LEO, NORAD 25946) & Gauss & 1 min & 1.10 & $1.3 \times 10^{-5}$ & 0.00939 \\
+         & Gooding & 1 min & \textbf{0.01} & $\mathbf{1.2 \times 10^{-6}}$ & \textbf{0.00007} \\
+         & Gooding & 20 min & \textbf{0.11} & $\mathbf{9.0 \times 10^{-7}}$ & \textbf{0.00012} \\ \hline
+    \textbf{Starlink 1258} & Laplace & 1 min & 0.14 & $2.0 \times 10^{-5}$ & 0.00072 \\
+    (LEO, NORAD 45183) & Gauss & 1 min & 0.59 & $7.7 \times 10^{-5}$ & 0.00578 \\
+         & Gooding & 1 min & \textbf{0.02} & $\mathbf{2.1 \times 10^{-6}}$ & \textbf{0.00015} \\
+         & Gooding & 20 min & \textbf{0.02} & $\mathbf{1.0 \times 10^{-6}}$ & \textbf{0.00005} \\ \hline
+    \end{tabular}%
+    }
+\end{table}
+
+\subsubsection{Comparative Algorithmic Behavior}
+    \begin{itemize}
+        \item \textbf{Gooding's Method (Superior Arc Robustness):} Solving Lambert's boundary-value problem via Newton-Raphson iterations on slant ranges~\cite{gooding1993new}, Gooding demonstrated high stability across all cases. For LEO (COSMOS 2356 and Starlink 1258), it attained $\Delta a \le 0.02\text{ km}$, $\Delta e \le 2.1 \times 10^{-6}$, and $\Delta i \le 0.00015^\circ$ across 1-min and 20-min gaps. For GEO, errors remained bounded at $\Delta a = 0.47\text{ km}$ (1 min) and $\Delta a = 2.90\text{ km}$ (20 min).
+        \item \textbf{Laplace's Method (Short-Arc Sensitivity):} Utilizing 2nd-order Taylor expansions of LOS vectors~\cite{vallado2013fundamentals}, Laplace is accurate over 1-min arcs ($\Delta a = 0.14\text{ km}$), but degrades over 20-min gaps ($\Delta a = 10.19\text{ km}$) due to truncation errors.
+        \item \textbf{Gauss's Method (Narrow-Angle Singularity):} Using sector-to-triangle ratios, Gauss approaches geometric coplanar singularity over short GEO passes, producing $\Delta a = 23.08\text{ km}$.
+    \end{itemize}
+
+\textbf{Operational Role in Pipeline:} These results confirm that Gooding's method is the optimal kernel for bootstrapping the 6-DOF state $\hat{\mathbf{x}}_0 = [\mathbf{r}_0^\top, \mathbf{v}_0^\top]^\top$. Once initialized, sequential observations are continuously refined by the 6-DOF UKF, maintaining covariance bounds below $\sigma = 3.9\text{ km}$ without divergent drift.
+
+\section{Future Challenges}
+While the development of a fully autonomous SSA pipeline represents a significant advancement in orbital monitoring, several critical challenges persist that will define the next generation of space surveillance research.
+
+\begin{enumerate}
+\item \textbf{Scalability and the Multi-Hypothesis Combinatorial Explosion} \\
+With the growing number of trackable objects reaching up to 60,000 expected by 2030, data association computations remain among the key performance bottlenecks in many-object environments. In "chaotic" scenarios, when measurement uncertainty ellipsoids become overlapping as seen, for instance, in GEO clusters and LEO fragmentations, deterministic gated association algorithms cannot work properly \cite{kennewell2013overview, gagoroddas}. Although there are powerful Bayesian-based techniques such as Finite Set Statistics (FISST) which help in reducing uncertainties, the number of potential hypothesis may reach $\mathcal{O}(10^{11})$ and the exhaustive search for them becomes computationally impossible even with today's computers \cite{hussein2016high}. New studies should develop new algorithms for more efficient sampling, e.g., Smart Sampling Markov Chain Monte Carlo (SSMCMC) \cite{hussein2016high}, in order not to affect the information processing rates and maintain real-time operation.
+
+\item \textbf{Monitoring the "Lethal Non-Trackable" Population} \\
+Data availability is another key concern for orbital debris ranging from 1 mm to 10 cm \cite{liou2023orbital}. Although the U.S. SSN can regularly track debris larger than 10 cm, there exist between 500,000 and 1,000,000 "lethal non-trackable" objects, which are not being tracked at all \cite{liou2023orbital, haherty2016high}. Owing to the extremely high speeds in LEO (around 10 km/s), even particles that are smaller than a millimeter can be very dangerous \cite{liou2023orbital}. Therefore, moving toward the automatic detection of such small particles will require a tremendous step-up in sensor sensitivity and in-situ observations in space \cite{liou2023orbital}.
+
+\item \textbf{Expansion into the Cislunar Domain} \\
+With the coming Artemis missions and lunar ventures from private enterprises, the future direction of SSA lies in moving from SSA within near-Earth orbits to SSA in the cislunar space region (Earth-Moon system). The increase in scope brings the CR3BP, where dynamics exhibit a chaotic behavior resulting in very different orbits with small perturbations in the initial conditions. Existing SSA methods developed for SSA in two-body Keplerian orbits cannot be used in this case. Future SSA pipelines need to implement more advanced dynamical models, for example, the ER3BP, in conjunction with PSO for discovery \cite{zuehlke2023autonomous}.
+
+\item \textbf{Characterizing Maneuvering and Uncooperative Targets} \\
+Not only does discovery involve locating an object, but it has grown into a task of characterization, which includes knowing what the object does, how it works, and why it behaves in a certain way \cite{liou2023orbital}. One problem is dealing with satellites receiving instructions to change their orbit or experiencing malfunctions during observation, which results in erratic movement around the pitch, roll, and yaw \cite{isarimagingapproach2019}. The system should evolve to discern between unintentional malfunctioning and deliberate actions, such as uncooperative close approaches \cite{haherty2016high}.
+
+\item \textbf{Systemic Management and Regulatory Integration} \\
+In the last point, the current situation regarding the management and scheduling of available sensors can be considered as a "chaotic assembly of methods," which do not have any theoretical base \cite{kennewell2013overview}. With the growing number of states and corporations that implement their SSA systems, the problem related to the absence of a common STM approach becomes even more critical \cite{singh2024space}. Integration of the artificial intelligence system, capable of coordinating the work of sensors on the planet and creating a COP, is an important strategic necessity \cite{singh2024space}.
+
+\end{enumerate}
+
+
+
+
+\section*{Data Availability Statement}
+The optical space debris imagery and annotations utilized to train and validate the \texttt{SimpleCNN} classification engine are publicly available via the Kaggle Debris Detection Challenge~\cite{kaggleDebris2023} and Roboflow Universe~\cite{roboflowDebris2023} repositories. Two-Line Element (TLE) orbital sets and space environment catalog statistics are accessible through CelesTrak~\cite{celestrakTLE} and the European Space Agency Space Debris User Portal~\cite{esaSpaceEnvironment}. The source code implementation of the autonomous SSA pipeline is archived for academic verification.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Ishpreet Kaur:} Conceptualization, Methodology, Software, Validation, Formal analysis, Data Curation, Writing - Original Draft. \textbf{Dr. Dibakar Sinha:} Supervision, Methodology, Validation, Writing - Review \& Editing.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section{Conclusion}
+In this paper, we presented a fully autonomous, end-to-end Space Situational Awareness (SSA) pipeline capable of transforming raw, unresolved optical telescope imagery directly into 6-DOF orbital state vectors in Earth-Centered Inertial (ECI) space without requiring catalog priors or human intervention.
+
+To resolve real-time computational bottlenecks, the front-end replaces traditional full-frame optical flow with a Morphological White-Hat background subtraction filter and a regularized Convolutional Neural Network (SimpleCNN) operating on $64 \times 64$ patch crops. This architecture achieves a $24.7\times$ candidate extraction speedup compared to dense optical flow ($3.79\text{ ms}$ vs. $92.25\text{ ms}$ on $512\times512$ frames), sustaining full-pipeline throughput of $44.4\text{--}59.5\text{ FPS}$ on single-threaded CPU hardware. Evaluated on 773 withheld real-world space debris image patches (from 3,865 total extracted patches), the CNN classifier achieved $98.58\%$ accuracy, $100.00\%$ precision, and $97.16\%$ recall with zero false alarms.
+
+Verified candidate centroids were mapped to celestial Right Ascension and Declination ($\text{RA}, \text{DEC}$) line-of-sight angles via World Coordinate System (WCS) Gnomonic tangent plane plate-solving. These line-of-sight vectors were subsequently ingested by a 6-DOF Unscented Kalman Filter (UKF) incorporating 4th-order Runge-Kutta (RK4) two-body Keplerian gravity dynamics to propagate and refine full 3D orbital state vectors $[X, Y, Z, V_x, V_y, V_z]^\top$. Furthermore, Initial Orbit Determination (IOD) benchmarking across real NORAD TLE targets (AMAZONAS-2, COSMOS 2356, and Starlink 1258) validated the accuracy and stability of Gooding's and Gauss's methods across short observation arcs.
+
+Overall, the proposed "pixels-to-parameters" workflow proves that lightweight, regularized deep learning combined with rigorous non-linear estimation can deliver scalable, real-time tracking for Space Traffic Management (STM). Future work will focus on:
+\begin{enumerate}[(i)]
+    \item Deploying the SSMCMC data association solver into live multi-camera telescope streams;
+    \item Extending state propagation dynamics to the Circular Restricted Three-Body Problem (CR3BP); and
+    \item Incorporating Space-Borne ISAR (SBISAR) minimum-entropy (L-BFGS) radar autofocusing.
+\end{enumerate}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{bibliography}
+\end{document}

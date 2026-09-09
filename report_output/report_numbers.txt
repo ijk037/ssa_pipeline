@@ -1,30 +1,92 @@
-
 =================================================
-  PBL RESULTS SUMMARY
+  SPACE SITUATIONAL AWARENESS (SSA) RESULTS
 =================================================
 
-CNN CLASSIFICATION (400 test samples)
-  Accuracy  : 100.0%
-  Precision : 100.0%
-  Recall    : 100.0%
-  F1 Score  : 100.0%
+CNN SATELLITE DETECTION (Real Validation Patches)
+  Accuracy  : 98.58%
+  Precision : 100.00%
+  Recall    : 97.16%
+  F1 Score  : 98.56%
 
   Confusion matrix:
-    True Negatives  (correct no-sat) : 200
-    False Positives (false alarm)     : 0
-    False Negatives (missed sat)      : 0
-    True Positives  (correct detect)  : 200
+    True Negatives  (background): 386
+    False Positives (false alarm): 0
+    False Negatives (missed)    : 11
+    True Positives  (debris)    : 376
 
-UKF TRACKING (49 frames)
-  Detections          : 49 / 49 frames
-  Mean position error : 1.40 px
-  Max  position error : 1.43 px
-  True velocity       : vx=2, vy=1 px/frame
-  Final UKF velocity  : vx=2.00, vy=1.00 px/frame
+6-DOF UKF POSITION ORBIT TRACKING (ECI Coordinates)
+  Detections          : 15 / 15 test frames
+  Final UKF velocity  : estimated at [25.396, -139.150, -66.659] km/s
 
-OUTPUT FILES
-  report_output/training_curve.png
-  report_output/confusion_matrix.png
-  report_output/tracking_path.png
-  report_output/velocity_estimate.png
+=================================================
+INITIAL ORBIT DETERMINATION (IOD) ACCURACY
+=================================================
+### IOD Benchmark on AMAZONAS-2 (NORAD 35942, GEO)
+| Gap Length | Algorithm | Semi-Major Axis Err (km) | Eccentricity Err | Inclination Err (deg) | RAAN Err (deg) |
+|------------|-----------|--------------------------|------------------|-----------------------|----------------|
+| 1 min      | Laplace             |                     3.56 |        0.0000842 |               0.00144 |        0.00058 |
+| 1 min      | Gauss               |                    19.49 |        0.0001291 |               0.00296 |        0.00126 |
+| 1 min      | Circularised Gauss  |                     1.26 |        0.0000297 |               0.00164 |        0.00076 |
+| 1 min      | Gooding             |                     0.18 |        0.0000043 |               0.00008 |        0.00003 |
+| 5 min      | Laplace             |                    10.36 |        0.0002490 |               0.00884 |        0.00120 |
+| 5 min      | Gauss               |                     0.90 |        0.0000218 |               0.00070 |        0.00008 |
+| 5 min      | Circularised Gauss  |                     2.78 |        0.0000459 |               0.00322 |        0.00024 |
+| 5 min      | Gooding             |                     0.20 |        0.0000047 |               0.00107 |        0.00012 |
+| 20 min     | Laplace             |                    42.79 |        0.0010795 |               0.04531 |        0.09537 |
+| 20 min     | Gauss               |                    10.49 |        0.0002508 |               0.00328 |        0.00699 |
+| 20 min     | Circularised Gauss  |                    10.35 |        0.0002462 |               0.01485 |        0.03136 |
+| 20 min     | Gooding             |                     0.59 |        0.0000147 |               0.00021 |        0.00044 |
+| 60 min     | Laplace             |                   192.09 |        0.0039251 |               0.00786 |        0.06016 |
+| 60 min     | Gauss               |                    11.79 |        0.0003597 |               0.01414 |        0.10920 |
+| 60 min     | Circularised Gauss  |                    13.00 |        0.0008042 |               0.00202 |        0.01535 |
+| 60 min     | Gooding             |                     0.69 |        0.0000125 |               0.00049 |        0.00374 |
+
+### IOD Benchmark on COSMOS 2356 (NORAD 25946, LEO)
+| Gap Length | Algorithm | Semi-Major Axis Err (km) | Eccentricity Err | Inclination Err (deg) | RAAN Err (deg) |
+|------------|-----------|--------------------------|------------------|-----------------------|----------------|
+| 1 min      | Laplace             |                     0.07 |        0.0000061 |               0.00034 |        0.00007 |
+| 1 min      | Gauss               |                     2.28 |        0.0002965 |               0.00527 |        0.00111 |
+| 1 min      | Circularised Gauss  |                     0.04 |        0.0000061 |               0.00000 |        0.00000 |
+| 1 min      | Gooding             |                     0.04 |        0.0000054 |               0.00010 |        0.00002 |
+| 5 min      | Laplace             |                     0.59 |        0.0000728 |               0.00303 |        0.00022 |
+| 5 min      | Gauss               |                     0.21 |        0.0000261 |               0.00013 |        0.00001 |
+| 5 min      | Circularised Gauss  |                     0.27 |        0.0000287 |               0.00138 |        0.00006 |
+| 5 min      | Gooding             |                     0.06 |        0.0000080 |               0.00008 |        0.00001 |
+| 20 min     | Laplace             |                     4.51 |        0.0005611 |               0.01295 |        0.01880 |
+| 20 min     | Gauss               |                     0.69 |        0.0000626 |               0.00382 |        0.00545 |
+| 20 min     | Circularised Gauss  |                     4.80 |        0.0005206 |               0.00076 |        0.00106 |
+| 20 min     | Gooding             |                     0.01 |        0.0000037 |               0.00010 |        0.00014 |
+| 60 min     | Laplace             |                    20.79 |        0.0030568 |               0.06252 |        0.01339 |
+| 60 min     | Gauss               |                     0.02 |        0.0000098 |               0.01397 |        0.00314 |
+| 60 min     | Circularised Gauss  |                     3.43 |        0.0003160 |               0.05162 |        0.01256 |
+| 60 min     | Gooding             |                     0.06 |        0.0000077 |               0.00044 |        0.00010 |
+
+### IOD Benchmark on Starlink 1258 (NORAD 45183, LEO)
+| Gap Length | Algorithm | Semi-Major Axis Err (km) | Eccentricity Err | Inclination Err (deg) | RAAN Err (deg) |
+|------------|-----------|--------------------------|------------------|-----------------------|----------------|
+| 1 min      | Laplace             |                     0.07 |        0.0000066 |               0.00066 |        0.00016 |
+| 1 min      | Gauss               |                     1.35 |        0.0002251 |               0.00561 |        0.00146 |
+| 1 min      | Circularised Gauss  |                     0.02 |        0.0000029 |               0.00005 |        0.00001 |
+| 1 min      | Gooding             |                     0.01 |        0.0000020 |               0.00000 |        0.00000 |
+| 5 min      | Laplace             |                     1.24 |        0.0001773 |               0.00020 |        0.00002 |
+| 5 min      | Gauss               |                     0.08 |        0.0000134 |               0.00094 |        0.00007 |
+| 5 min      | Circularised Gauss  |                     0.40 |        0.0000583 |               0.00143 |        0.00008 |
+| 5 min      | Gooding             |                     0.07 |        0.0000096 |               0.00003 |        0.00000 |
+| 20 min     | Laplace             |                     4.20 |        0.0000356 |               0.00250 |        0.00584 |
+| 20 min     | Gauss               |                     0.03 |        0.0000400 |               0.00055 |        0.00124 |
+| 20 min     | Circularised Gauss  |                     0.52 |        0.0000034 |               0.00483 |        0.01059 |
+| 20 min     | Gooding             |                     0.04 |        0.0000034 |               0.00003 |        0.00007 |
+| 60 min     | Laplace             |                    12.17 |        0.0010555 |               0.00724 |        0.00646 |
+| 60 min     | Gauss               |                     1.73 |        0.0000369 |               0.01026 |        0.00896 |
+| 60 min     | Circularised Gauss  |                     3.62 |        0.0001357 |               0.01160 |        0.00976 |
+| 60 min     | Gooding             |                     0.12 |        0.0000128 |               0.00009 |        0.00008 |
+
+=================================================
+DATA ASSOCIATION SCALABILITY (SSMCMC PERFORMANCE)
+=================================================
+  - Targets/Obs: 5   | Traditional Combinations: 120        | SSMCMC Execution Time:  10.09 ms
+  - Targets/Obs: 10  | Traditional Combinations: 3,628,800  | SSMCMC Execution Time:   9.12 ms
+  - Targets/Obs: 20  | Traditional Combinations: O(10^17)   | SSMCMC Execution Time:  12.32 ms
+  - Targets/Obs: 50  | Traditional Combinations: O(10^63)   | SSMCMC Execution Time:  28.96 ms
+
 =================================================

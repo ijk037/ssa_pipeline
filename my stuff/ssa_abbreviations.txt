@@ -1,0 +1,76 @@
+SSA: Space Situational Awareness
+6-DOF: Six Degrees of Freedom
+ECI: Earth-Centered Inertial
+RSO / RSOs: Resident Space Object(s)
+CNN: Convolutional Neural Network
+WCS: World Coordinate System
+FPS: Frames Per Second
+CPU: Central Processing Unit
+UKF: Unscented Kalman Filter
+RK4: 4th-Order Runge-Kutta
+SSMCMC: Smart Sampling Markov Chain Monte Carlo
+IOD: Initial Orbit Determination
+NORAD: North American Aerospace Defense Command
+TLE: Two-Line Element (Set)
+I&W: Indications and Warning
+ISS: International Space Station
+LEO: Low Earth Orbit
+NASA: National Aeronautics and Space Administration
+SBISAR: Space-Borne Inverse Synthetic Aperture Radar
+COP: Common Operational Picture
+GEO: Geostationary Earth Orbit
+LOS: Line-of-Sight
+MHT: Multi-Hypothesis Tracking
+FISST: Finite Set Statistics
+PSF: Point Spread Function
+RFS: Random Finite Set
+PHD: Probability Hypothesis Density
+CPHD: Cardinalized Probability Hypothesis Density
+PTM: Planar Triangle Method
+BLSQ / BLS: Batch Least Squares
+IPLF: Iterated Posterior Linearization Filter
+IPLS: Iterated Posterior Linearization Smoother
+CR3BP: Circular Restricted Three-Body Problem
+PSO: Particle Swarm Optimization
+L-BFGS: Limited-memory Broyden-Fletcher-Goldfarb-Shanno
+OPIA: Orbit Parent Identification Algorithm
+FRED: Fragmentation Epoch Detection
+GMM: Gaussian Mixture Model
+PoC: Probability of Causality
+BRDF: Bidirectional Reflectance Distribution Function
+CCD: Charge-Coupled Device
+GEODSS: Ground-based Electro-Optical Deep Space Surveillance
+USNO: United States Naval Observatory
+S3T: Spanish Space Surveillance and Tracking (System)
+YOLO: You Only Look Once
+R-CNN: Region-based Convolutional Neural Network
+AFIT: Air Force Institute of Technology
+RA: Right Ascension (alpha)
+DEC: Declination (delta)
+Conv2D: Two-Dimensional Convolutional Layer
+BatchNorm / BatchNorm2d / BatchNorm1d: Batch Normalization
+ReLU: Rectified Linear Unit
+MaxPool / MaxPool2d: Maximum Pooling
+Dropout2D: Two-Dimensional Spatial Dropout
+FC: Fully Connected Layer
+MAP: Maximum A Posteriori
+IE: Image Entropy
+SBM: Standard Break-up Model (NASA)
+RMSE: Root Mean Square Error
+FoM: Figure of Merit
+SSN: Space Surveillance Network
+ER3BP: Elliptic Restricted Three-Body Problem
+STM: Space Traffic Management
+SD / S.D.: Standard Deviation
+RAAN: Right Ascension of the Ascending Node (Omega)
+NLSQ: Non-linear Least Squares
+SNR: Signal-to-Noise Ratio
+dB: Decibel
+RD: Range Doppler
+RDK: Range Doppler-Kalman
+TN: True Negative
+FP: False Positive (False Alarm)
+FN: False Negative (Missed Detection)
+TP: True Positive
+F1 / F1-Score: F1 Harmonic Mean Score
+HUD: Heads-Up Display

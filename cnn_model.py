@@ -3,57 +3,60 @@ import torch.nn as nn
 import numpy as np
 
 
+import cv2
+
+
 class SimpleCNN(nn.Module):
     """
-    Convolutional classifier that takes a 256×256 optical-flow magnitude map
-    and outputs class logits:
-        class 0 = no satellite
-        class 1 = satellite present
-
-    Architecture:
-        Conv(1→16) → ReLU → MaxPool(2)    output: 16 × 128 × 128
-        Conv(16→32)→ ReLU → MaxPool(2)    output: 32 ×  64 ×  64
-        Flatten → Linear(131072→128) → ReLU → Linear(128→2)
+    Regularized Convolutional classifier that takes a 64×64 pixel patch
+    and classifies it (0 = background/star/noise, 1 = space debris).
     """
 
     def __init__(self):
         super().__init__()
         self.conv = nn.Sequential(
             nn.Conv2d(1, 16, kernel_size=3, padding=1),
+            nn.BatchNorm2d(16),
             nn.ReLU(),
-            nn.MaxPool2d(2),                              # 256 → 128
+            nn.MaxPool2d(2),                              # 64 → 32
+            nn.Dropout2d(0.2),
 
             nn.Conv2d(16, 32, kernel_size=3, padding=1),
+            nn.BatchNorm2d(32),
             nn.ReLU(),
-            nn.MaxPool2d(2)                               # 128 → 64
+            nn.MaxPool2d(2),                              # 32 → 16
+            nn.Dropout2d(0.2)
         )
 
         self.fc = nn.Sequential(
-            nn.Linear(32 * 64 * 64, 128),
+            nn.Linear(32 * 16 * 16, 128),
+            nn.BatchNorm1d(128),
             nn.ReLU(),
+            nn.Dropout(0.4),
             nn.Linear(128, 2)
         )
 
     def forward(self, x):
         x = self.conv(x)
-        x = x.view(x.size(0), -1)    # flatten to (batch, 131072)
+        x = x.view(x.size(0), -1)
         return self.fc(x)
 
 
-def get_centroid(magnitude, threshold=0.3):
+def detect_candidates(img):
     """
-    Find the (row, col) centroid of pixels in a magnitude map that exceed
-    the given threshold. Used after the CNN flags a detection to get the
-    satellite's pixel coordinates.
-
-    Args:
-        magnitude:  np.float32 array normalised to [0, 1]
-        threshold:  float, pixels below this are ignored
-
-    Returns:
-        (row, col) as np.float64 pair, or None if nothing detected
+    Find coordinates of bright pixel candidate blobs in the image using
+    Morphological Top-hat background subtraction and thresholding.
     """
-    coords = np.argwhere(magnitude > threshold)
-    if len(coords) == 0:
-        return None
-    return coords.mean(axis=0)    # (row, col)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
+    whitehat = cv2.morphologyEx(img, cv2.MORPH_TOPHAT, kernel)
+    _, thresh = cv2.threshold(whitehat, 40, 255, cv2.THRESH_BINARY)
+    contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    
+    candidates = []
+    for c in contours:
+        M = cv2.moments(c)
+        if M["m00"] > 0:
+            cx = int(M["m10"] / M["m00"])
+            cy = int(M["m01"] / M["m00"])
+            candidates.append((cy, cx))
+    return candidates
