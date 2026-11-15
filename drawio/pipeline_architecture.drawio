@@ -1,0 +1,66 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="pipeline-arch" name="SSA 5-Stage Closed-Loop Architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Header -->
+        <mxCell id="header" value="&lt;b&gt;AUTONOMOUS &amp;quot;PIXELS-TO-PARAMETERS&amp;quot; SSA PIPELINE ARCHITECTURE&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1a365d;strokeColor=#2b6cb0;fontColor=#ffffff;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="150" y="30" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1 -->
+        <mxCell id="s1" value="&lt;b&gt;STAGE 1: MORPHOLOGICAL CANDIDATE DETECTION (cv2.MORPH_TOPHAT)&lt;/b&gt;&lt;br&gt;&amp;bull; 15x15 Elliptical Structuring Element removes low-frequency sky glow (I - I o K)&lt;br&gt;&amp;bull; Binary thresholding (I &gt;= 40) + spatial contour moments extract centroids (cx, cy)&lt;br&gt;&amp;bull; &lt;b&gt;Latency: 4.91 ms (18.8x faster than Farneback Optical Flow at 92.25 ms)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ebf8ff;strokeColor=#3182ce;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="100" width="800" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 1 to 2 -->
+        <mxCell id="e1" value="Candidate Centroids (cx, cy)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#3182ce;fontSize=10;fontColor=#2b6cb0;fontStyle=1" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 2 -->
+        <mxCell id="s2" value="&lt;b&gt;STAGE 2: DEEP LEARNING PATCH VERIFICATION (SimpleCNN)&lt;/b&gt;&lt;br&gt;&amp;bull; Crops 64x64 patches with 32-px margin boundary exclusion (zero padding artifacts)&lt;br&gt;&amp;bull; 2-stage Conv2D + BatchNorm + SpatialDropout (p=0.20) + Dense (128) + Dropout (p=0.40)&lt;br&gt;&amp;bull; &lt;b&gt;Verification Result: 98.58% Test Accuracy, 100.0% Precision (0 False Alarms) in 2.57 ms&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#feebc8;strokeColor=#dd6b20;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="220" width="800" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 2 to 3 -->
+        <mxCell id="e2" value="Verified Debris Coordinates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#dd6b20;fontSize=10;fontColor=#c05621;fontStyle=1" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 3 -->
+        <mxCell id="s3" value="&lt;b&gt;STAGE 3: ASTROMETRIC WCS PLATE-SOLVING (Gnomonic Tangent Projection)&lt;/b&gt;&lt;br&gt;&amp;bull; Converts camera pixels (cx, cy) to celestial inertial angles (Right Ascension alpha, Declination delta)&lt;br&gt;&amp;bull; Closed-form spherical trigonometry tangent plane projection without external star-catalog lookups&lt;br&gt;&amp;bull; &lt;b&gt;Latency: 0.04 ms (Microsecond execution, completely offline and catalog-independent)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6fffa;strokeColor=#319795;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="340" width="800" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 3 to 4 -->
+        <mxCell id="e3" value="Line-of-Sight Angles (alpha, delta)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#319795;fontSize=10;fontColor=#285e61;fontStyle=1" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 4 -->
+        <mxCell id="s4" value="&lt;b&gt;STAGE 4: BAYESIAN MULTI-TARGET ASSOCIATION (Smart Sampling MCMC - SSMCMC)&lt;/b&gt;&lt;br&gt;&amp;bull; Mahalanobis distance gating (gamma = 9.21, Chi-square 99% threshold) prunes search space&lt;br&gt;&amp;bull; Metropolis-Hastings kernel evaluates switch/swap proposals to find Maximum A Posteriori (MAP) match&lt;br&gt;&amp;bull; &lt;b&gt;Scalability: 12.64 ms (N=5) to 33.44 ms (N=50), maintaining linear scaling and bypassing O(10^63) MHT&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#faf5ff;strokeColor=#805ad5;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="460" width="800" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 4 to 5 -->
+        <mxCell id="e4" value="Associated Track Telemetry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#805ad5;fontSize=10;fontColor=#553c9a;fontStyle=1" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 5 -->
+        <mxCell id="s5" value="&lt;b&gt;STAGE 5: 6-DOF NONLINEAR ORBIT ESTIMATION (Unscented Kalman Filter - UKF)&lt;/b&gt;&lt;br&gt;&amp;bull; Initial Orbit Determination: Gooding Lambert boundary solver initializes 3D range (Delta a &lt;= 0.02 km LEO)&lt;br&gt;&amp;bull; Non-linear propagation: 13 Merwe Sigma Points + RK4 Keplerian gravity (mu / r^3)&lt;br&gt;&amp;bull; &lt;b&gt;Telemetry: Full 3D State [X, Y, Z, Vx, Vy, Vz] (~7.8 km/s, Covariance sigma &lt;= 3.9 km) in 1.32 ms&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fff4;strokeColor=#38a169;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="150" y="580" width="800" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Footer / Cumulative Performance -->
+        <mxCell id="footer" value="&lt;b&gt;END-TO-END SYSTEM PERFORMANCE: 52.3 FPS Nominal Tracking (19.11 ms) | 31.5 FPS Full Closed Loop (31.75 ms) on Single-Threaded CPU&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2d3748;strokeColor=#1a202c;fontColor=#ffffff;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="150" y="690" width="800" height="40" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

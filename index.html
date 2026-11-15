@@ -51,7 +51,7 @@
             <div class="inline-block px-4 py-1 border border-slate-800 rounded-full text-slate-500 text-[10px] font-mono mb-6 uppercase tracking-widest">ID: 2427030110</div>
             <h1 class="text-6xl md:text-7xl font-extrabold mb-8 uppercase leading-tight"><span class="gradient-text uppercase">A Fully Autonomous SSA Pipeline for Real-Time Satellite Discovery</span></h1>
             <p class="text-slate-400 max-w-2xl mx-auto italic text-lg leading-relaxed border-l-2 border-blue-500/30 pl-6 text-left">
-                "This project aims to develop an autonomous pipeline for satellite image analysis that can accurately detect, classify, and track Resident Space Objects (RSOs) from optical imagery, and estimate their motion using machine learning and state estimation techniques such as Convolutional Neural Networks (CNN) and Unscented Kalman Filters (UKF)."
+                "This project develops a closed-loop 'Pixels-to-Parameters' autonomous pipeline for satellite and debris tracking that detects, classifies, and estimates 6-DOF orbital states from raw optical imagery using Morphological Top-Hat filtering, SimpleCNN verification, Gnomonic WCS astrometry, and Unscented Kalman Filtering (UKF)."
             </p>
         </section>
 
@@ -63,11 +63,11 @@
             <div class="space-y-6">
                 <div class="glass p-7 rounded-3xl border-r-4 border-blue-500/50">
                     <h3 class="text-blue-400 font-bold text-xs uppercase tracking-widest mb-2">Literature Review / Market Research</h3>
-                    <p class="text-sm text-slate-500 italic">Existing SSA systems rely on radar and optical sensors with deterministic tracking methods like gated association and Kalman filtering, which struggle in dense environments. Recent research uses AI techniques such as optical flow and CNNs to improve detection and enable automated, scalable SSA solutions.</p>
+                    <p class="text-sm text-slate-500 italic">Existing SSA systems rely on radar and optical sensors with deterministic tracking methods like gated association and Kalman filtering, which struggle in dense environments. Recent research explores deep learning and statistical association to replace slow manual workflows and enable automated, scalable SSA solutions.</p>
                 </div>
                 <div class="glass p-7 rounded-3xl border-r-4 border-purple-500/50">
                     <h3 class="text-purple-400 font-bold text-xs uppercase tracking-widest mb-2">Research Gap / Innovation</h3>
-                    <p class="text-sm text-slate-500 italic">Most SSA systems rely on traditional tracking and manual analysis, which are inefficient in dense and data-heavy environments. This project introduces a fully automated pipeline combining optical flow, CNN-based detection, and UKF tracking, providing an end-to-end solution for accurate and scalable satellite monitoring.</p>
+                    <p class="text-sm text-slate-500 italic">Existing optical SSA pipelines suffer from slow frame differencing (>90 ms), star-catalog network query bottlenecks, and factorial combinatorial explosion (O(10⁶³)). This project delivers an autonomous closed-loop pipeline combining morphological Top-Hat filtering (4.91 ms), SimpleCNN validation (0 false alarms), Gnomonic WCS plate-solving, and 6-DOF UKF orbital state estimation at 52.3 FPS on standard CPUs.</p>
                 </div>
             </div>
         </section>
@@ -78,12 +78,12 @@
                 <div class="glass p-8 rounded-3xl text-center">
                     <i class="fas fa-database text-blue-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Dataset / Input</h3>
-                    <p class="text-sm text-slate-500">Synthetic 256×256 grayscale images with randomly placed stars and satellite blobs. Gaussian blur and noise added for realism. Preprocessing includes smoothing, thresholding, and optical flow generation to create magnitude maps for CNN input.</p>
+                    <p class="text-sm text-slate-500">800 real optical telescope frames (400 Kaggle + 400 Roboflow). 3,865 balanced 64×64 patches (1,932 debris, 1,933 background) with a 32-px border exclusion filter. Stratified 80/20 train/test split (3,092 train, 773 withheld test patches) with zero frame leakage.</p>
                 </div>
                 <div class="glass p-8 rounded-3xl text-center">
                     <i class="fas fa-microchip text-purple-500 text-3xl mb-4"></i>
                     <h3 class="font-bold mb-2 uppercase text-xs tracking-widest">Model / Architecture</h3>
-                    <p class="text-sm text-slate-500">The system follows a pipeline consisting of optical flow for motion detection, a CNN for satellite classification, centroid extraction for localization, and an Unscented Kalman Filter (UKF) for tracking and state estimation.</p>
+                    <p class="text-sm text-slate-500">5-Stage Closed Loop: (1) Morphological Top-Hat (4.91 ms, 18.8× speedup), (2) SimpleCNN patch verification (98.58% accuracy, 0 false alarms), (3) Gnomonic WCS plate-solving (0.04 ms), (4) Bayesian SSMCMC association, and (5) 6-DOF UKF state estimation with Gooding IOD bootstrapping.</p>
                 </div>
                 <div class="glass p-8 rounded-3xl text-center border-2 border-green-500/20 bg-green-500/5">
                     <i class="fab fa-python text-green-500 text-3xl mb-4"></i>
@@ -99,10 +99,18 @@
                 <div class="h-80"><canvas id="resultsChart"></canvas></div>
                 <div class="space-y-6">
                     <div class="p-6 rounded-2xl bg-white/5 flex justify-between items-center border border-white/10 shadow-inner">
-                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Accuracy / Performance</span>
-                        <span class="text-blue-400 font-mono font-black text-3xl">93.4%</span>
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Test Accuracy (773 Patches)</span>
+                        <span class="text-blue-400 font-mono font-black text-3xl">98.58%</span>
                     </div>
-                    <p class="text-slate-500 text-sm italic text-justify leading-relaxed">Performance is evaluated using classification metrics (accuracy, precision, recall, F1-score) for detection and mean position error for tracking. The model achieves high detection accuracy (near 100%) and low tracking error (~1.4 pixels), outperforming basic thresholding and non-filtered tracking baselines.</p>
+                    <div class="p-6 rounded-2xl bg-white/5 flex justify-between items-center border border-white/10 shadow-inner">
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Precision (Zero False Alarms)</span>
+                        <span class="text-green-400 font-mono font-black text-3xl">100.0%</span>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/5 flex justify-between items-center border border-white/10 shadow-inner">
+                        <span class="text-slate-400 font-bold uppercase text-xs tracking-widest">Nominal Tracking Framerate</span>
+                        <span class="text-purple-400 font-mono font-black text-3xl">52.3 FPS</span>
+                    </div>
+                    <p class="text-slate-500 text-sm italic text-justify leading-relaxed">Evaluated on 773 withheld real-world test patches (386 background, 387 space debris). The CNN achieves 100% precision with exactly 0 false alarms (FP = 0). Real-time tracking runs at 19.11 ms (52.3 FPS) for nominal tracking and 31.75 ms (31.5 FPS) with SSMCMC association on an AMD Ryzen 5 CPU without GPU acceleration.</p>
                 </div>
             </div>
         </section>
@@ -151,26 +159,41 @@
             }, 1000);
         }
 
-        // RESULTS CHART (Demo Data)
+        // RESULTS CHART: Latency Comparison (Lower is Faster)
         const ctx = document.getElementById('resultsChart').getContext('2d');
         new Chart(ctx, {
             type: 'bar',
             data: {
-                labels: ['Existing System', 'Our Solution'],
+                labels: ['Dense Optical Flow (Farnebäck)', 'Our Top-Hat Extractor', 'Full Pipeline (with SSMCMC)'],
                 datasets: [{
-                    data: [70, 92],
-                    backgroundColor: ['#1e293b', '#3b82f6'],
-                    borderRadius: 15,
-                    barThickness: 50
+                    label: 'Latency (ms)',
+                    data: [92.25, 4.91, 31.75],
+                    backgroundColor: ['#ef4444', '#10b981', '#3b82f6'],
+                    borderRadius: 12,
+                    barThickness: 45
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
+                plugins: { 
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + ' ms (18.8x Speedup)';
+                            }
+                        }
+                    }
+                },
                 scales: { 
-                    y: { beginAtZero: true, grid: { color: '#ffffff05' }, ticks: { color: '#475569' } },
-                    x: { grid: { display: false }, ticks: { color: '#475569' } }
+                    y: { 
+                        beginAtZero: true, 
+                        title: { display: true, text: 'Execution Latency (ms) - Lower is Faster', color: '#94a3b8' },
+                        grid: { color: '#ffffff08' }, 
+                        ticks: { color: '#94a3b8' } 
+                    },
+                    x: { grid: { display: false }, ticks: { color: '#cbd5e1' } }
                 }
             }
         });

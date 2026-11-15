@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="dataset-partition" name="Dataset Partitioning Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Source Frames -->
+        <mxCell id="d1" value="&lt;b&gt;800 RAW OPTICAL TELESCOPE FRAMES&lt;/b&gt;&lt;br&gt;400 Kaggle Space Debris (archive.zip) + 400 Roboflow Optical Tracking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f2ff;strokeColor=#0066cc;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="40" width="500" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 1 -->
+        <mxCell id="de1" value="Sub-pixel Centroid Extraction" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#0066cc;fontSize=10;" edge="1" parent="1" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Margin Filter -->
+        <mxCell id="d2" value="&lt;b&gt;32-PIXEL BORDER EXCLUSION MARGIN FILTER&lt;/b&gt;&lt;br&gt;Rejects centroids within 32 px of image boundary (Eliminates zero-padding edge artifacts)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2e6;strokeColor=#ff6600;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="140" width="500" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Edge 2 -->
+        <mxCell id="de2" value="3,865 Valid 64x64 Crops Extracted" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#ff6600;fontSize=10;" edge="1" parent="1" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Balanced Patches -->
+        <mxCell id="d3" value="&lt;b&gt;EXACT 50/50 BALANCED PATCH COMPILATION (3,865 Patches)&lt;/b&gt;&lt;br&gt;1,932 Space Debris Positive (Class 1) &amp;nbsp;|&amp;nbsp; 1,933 Background Negative (Class 0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6ffe6;strokeColor=#009933;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="250" y="240" width="500" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Splits -->
+        <mxCell id="de3" value="80% Stratified Split" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#0044cc;fontSize=10;fontColor=#0044cc;fontStyle=1" edge="1" parent="1" source="d3" target="d4">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="375 330; 240 330" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="de4" value="20% Withheld Holdout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#cc0000;fontSize=10;fontColor=#cc0000;fontStyle=1" edge="1" parent="1" source="d3" target="d5">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="625 330; 760 330" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Training Set -->
+        <mxCell id="d4" value="&lt;b&gt;TRAINING PARTITION (80%)&lt;/b&gt;&lt;br&gt;&lt;b&gt;3,092 Patches&lt;/b&gt;&lt;br&gt;&amp;bull; Dynamic geometric flips &amp;amp; Gaussian noise&lt;br&gt;&amp;bull; SimpleCNN backpropagation training" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f0ff;strokeColor=#0044cc;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="360" width="320" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Test Set -->
+        <mxCell id="d5" value="&lt;b&gt;WITHHELD TEST SET (20%)&lt;/b&gt;&lt;br&gt;&lt;b&gt;773 Patches (386 Background + 387 Debris)&lt;/b&gt;&lt;br&gt;&amp;bull; Strictly unaugmented raw crops from unseen frames&lt;br&gt;&amp;bull; Evaluated ONCE for final metrics (ZERO data leakage)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6e6;strokeColor=#cc0000;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="360" width="320" height="100" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
